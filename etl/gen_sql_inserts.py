@@ -25,9 +25,12 @@ def csv_to_insert_file(
     table: str,
     num_cols: set[str] | None = None,
     int_cols: set[str] | None = None,
+    col_map: dict[str, str] | None = None,
     batch: int = 200,
 ) -> None:
     df = pd.read_csv(csv_path, dtype=str)
+    if col_map:
+        df = df.rename(columns=col_map)
     cols = list(df.columns)
     sql_parts: list[str] = []
 
@@ -83,6 +86,16 @@ if __name__ == "__main__":
     )
     csv_to_insert_file(
         PROC / "ievs_bairros.csv", "ievs_bairros",
+        col_map={
+            "CD_BAIRRO": "cd_bairro",
+            "NM_BAIRRO": "nm_bairro",
+            "AREA_KM2": "area_km2",
+            "v0001": "pop_total",
+            "v0005": "media_moradores",
+            "v0007": "domicilios",
+            "V06004": "renda_media",
+            "V06006": "renda_mediana",
+        },
         num_cols={
             "area_km2", "pop_total", "media_moradores", "domicilios",
             "densidade_demografica", "renda_media", "renda_mediana",
@@ -95,6 +108,17 @@ if __name__ == "__main__":
     )
     csv_to_insert_file(
         PROC / "setores_censitarios.csv", "setores_censitarios",
+        col_map={
+            "CD_SETOR": "cd_setor",
+            "CD_BAIRRO": "cd_bairro",
+            "NM_BAIRRO": "nm_bairro",
+            "AREA_KM2": "area_km2",
+            "v0001": "pop_total",
+            "v0005": "media_moradores",
+            "v0007": "domicilios",
+            "V06004": "renda_media",
+            "V06006": "renda_mediana",
+        },
         num_cols={
             "area_km2", "pop_total", "media_moradores", "domicilios",
             "densidade_hab_km2", "renda_media", "renda_mediana",

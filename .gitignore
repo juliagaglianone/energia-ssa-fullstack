@@ -5,8 +5,9 @@ dist/
 __pycache__/
 *.pyc
 
-# Raw large official dumps (reproducible via etl/download_raw.py)
+# Raw large official dumps & temporary SQL inserts (reproducible via etl/)
 etl/data/raw/
+etl/data/sql_inserts/
 
 # Environment & secrets
 .env
