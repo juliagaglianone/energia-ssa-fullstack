@@ -1,0 +1,23 @@
+# Dependencies & build
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+
+# Raw large official dumps (reproducible via etl/download_raw.py)
+etl/data/raw/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+frontend/.env
+frontend/.env.local
+*.key
+*.pem
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
