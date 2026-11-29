@@ -1,0 +1,9 @@
+territorio_codigo,territorio_nome,cenario,cenario_codigo,valor_ievs,ranking_170_bairros,dim_renda,dim_habitacao,dim_urbana
+2927408018,Beiru / Tancredo Neves,Base (40% Renda / 30% Hab / 30% Urb),ievs_base,0.6038,49,0.9713,0.291,0.4265
+2927408018,Beiru / Tancredo Neves,"Equilibrado (33,3% / 33,3% / 33,3%)",ievs_equilibrado,0.5629,48,0.9713,0.291,0.4265
+2927408018,Beiru / Tancredo Neves,Ênfase Renda (60% / 20% / 20%),ievs_economico,0.7263,51,0.9713,0.291,0.4265
+2927408018,Beiru / Tancredo Neves,Ênfase Urbano-Térmica (25% / 25% / 50%),ievs_urbano_termico,0.5288,44,0.9713,0.291,0.4265
+2927408117,Pernambués,Base (40% Renda / 30% Hab / 30% Urb),ievs_base,0.5604,99,0.9661,0.2462,0.3335
+2927408117,Pernambués,"Equilibrado (33,3% / 33,3% / 33,3%)",ievs_equilibrado,0.5153,101,0.9661,0.2462,0.3335
+2927408117,Pernambués,Ênfase Renda (60% / 20% / 20%),ievs_economico,0.6956,103,0.9661,0.2462,0.3335
+2927408117,Pernambués,Ênfase Urbano-Térmica (25% / 25% / 50%),ievs_urbano_termico,0.4698,106,0.9661,0.2462,0.3335

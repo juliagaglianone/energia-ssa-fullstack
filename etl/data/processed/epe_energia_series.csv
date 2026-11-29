@@ -1,0 +1,370 @@
+ano,escala,territorio_codigo,setor_n2,faixa_consumo,consumidores_medio,consumo_mwh,consumo_medio_kwh_mes
+2011,UF,BA,Baixa Renda,TOTAL,2172156.0,1840198.0,70.6
+2011,UF,BA,Convencional (Excepto Baixa Renda),TOTAL,2246059.17,3526902.0,130.86
+2012,UF,BA,Baixa Renda,TOTAL,1759584.33,1747559.0,82.76
+2012,UF,BA,Convencional (Excepto Baixa Renda),TOTAL,2787759.83,3757164.0,112.31
+2013,UF,BA,Baixa Renda,TOTAL,1955649.58,2129261.0,90.73
+2013,UF,BA,Convencional (Excepto Baixa Renda),TOTAL,2729864.5,4014293.0,122.54
+2014,UF,BA,Baixa Renda,TOTAL,2008721.08,2256244.0,93.6
+2014,UF,BA,Convencional (Excepto Baixa Renda),TOTAL,2851653.42,4269939.0,124.78
+2015,UF,BA,Baixa Renda,TOTAL,1370562.75,1531260.0,93.1
+2015,UF,BA,Convencional (Excepto Baixa Renda),TOTAL,3645389.08,5155500.0,117.85
+2016,UF,BA,Baixa Renda,TOTAL,1215409.25,1374061.0,94.21
+2016,UF,BA,Convencional (Excepto Baixa Renda),TOTAL,3914791.0,5514516.0,117.39
+2017,UF,BA,Baixa Renda,TOTAL,1146776.83,1271553.0,92.4
+2017,UF,BA,Convencional (Excepto Baixa Renda),TOTAL,4043645.33,5571069.0,114.81
+2018,UF,BA,Baixa Renda,TOTAL,1069207.33,1219570.287,95.05
+2018,UF,BA,Convencional (Excepto Baixa Renda),TOTAL,4185336.75,5820355.422,115.89
+2019,UF,BA,Baixa Renda,TOTAL,1042194.92,1431471.373,114.46
+2019,UF,BA,Convencional (Excepto Baixa Renda),TOTAL,4298067.92,5910395.031,114.59
+2020,UF,BA,Baixa Renda,TOTAL,1431455.58,1665473.869,96.96
+2020,UF,BA,Convencional (Excepto Baixa Renda),TOTAL,4018677.58,5798065.551,120.23
+2021,UF,BA,Baixa Renda,TOTAL,1573528.08,1836153.048,97.24
+2021,UF,BA,Convencional (Excepto Baixa Renda),TOTAL,4006520.08,5795928.024,120.55
+2022,UF,BA,Baixa Renda,TOTAL,1613850.58,2102722.037,108.58
+2022,UF,BA,Convencional (Excepto Baixa Renda),TOTAL,4105337.25,5452627.863,110.68
+2023,UF,BA,Baixa Renda,TOTAL,1854321.17,2289920.275,102.91
+2023,UF,BA,Convencional (Excepto Baixa Renda),TOTAL,4008819.5,5649270.102,117.43
+2024,UF,BA,Baixa Renda,TOTAL,1769303.58,2340954.197,110.26
+2024,UF,BA,Convencional (Excepto Baixa Renda),TOTAL,4239597.25,5821062.025,114.42
+2025,UF,BA,Baixa Renda,TOTAL,2020262.17,2427578.167,100.13
+2025,UF,BA,Convencional (Excepto Baixa Renda),TOTAL,4142652.08,5621235.685,113.08
+2011,UF,BA,Total Residencial,TOTAL,4418215.17,5367100.0,101.23
+2012,UF,BA,Total Residencial,TOTAL,4547344.17,5504723.0,100.88
+2013,UF,BA,Total Residencial,TOTAL,4685514.08,6143554.0,109.27
+2014,UF,BA,Total Residencial,TOTAL,4860374.5,6526183.0,111.89
+2015,UF,BA,Total Residencial,TOTAL,5015951.83,6686760.0,111.09
+2016,UF,BA,Total Residencial,TOTAL,5130200.25,6888577.0,111.9
+2017,UF,BA,Total Residencial,TOTAL,5190422.17,6842622.0,109.86
+2018,UF,BA,Total Residencial,TOTAL,5254544.08,7039925.709,111.65
+2019,UF,BA,Total Residencial,TOTAL,5340262.83,7341866.404,114.57
+2020,UF,BA,Total Residencial,TOTAL,5450133.17,7463539.42,114.12
+2021,UF,BA,Total Residencial,TOTAL,5580048.17,7632081.072,113.98
+2022,UF,BA,Total Residencial,TOTAL,5719187.83,7555349.9,110.09
+2023,UF,BA,Total Residencial,TOTAL,5863140.67,7939190.377,112.84
+2024,UF,BA,Total Residencial,TOTAL,6008900.83,8162016.222,113.19
+2025,UF,BA,Total Residencial,TOTAL,6162914.25,8048813.852,108.83
+2020,UF,BA,Baixa Renda,0-30 kWh,136568.08,58610.317,35.76
+2020,UF,BA,Baixa Renda,101-200 kWh,466489.92,773862.142,138.24
+2020,UF,BA,Baixa Renda,31-100 kWh,753883.83,642838.732,71.06
+2020,UF,BA,Baixa Renda,> 200 kWh,74513.75,190162.678,212.67
+2020,UF,BA,Convencional (Excepto Baixa Renda),0-30 kWh,794764.5,243571.95,25.54
+2020,UF,BA,Convencional (Excepto Baixa Renda),101-200 kWh,1089784.83,1830949.332,140.01
+2020,UF,BA,Convencional (Excepto Baixa Renda),201-300 kWh,309184.08,894271.527,241.03
+2020,UF,BA,Convencional (Excepto Baixa Renda),301-400 kWh,114839.67,473258.582,343.42
+2020,UF,BA,Convencional (Excepto Baixa Renda),31-100 kWh,1578859.67,1260014.52,66.5
+2020,UF,BA,Convencional (Excepto Baixa Renda),401-500 kWh,52465.83,279690.872,444.24
+2020,UF,BA,Convencional (Excepto Baixa Renda),501-1000 kWh,65081.92,514743.91,659.1
+2020,UF,BA,Convencional (Excepto Baixa Renda),> 1000 kWh,13693.08,300574.343,1829.23
+2020,UF,BA,Convencional (Excepto Baixa Renda),Alta Tensão,4.0,990.515,20635.73
+2021,UF,BA,Baixa Renda,0-30 kWh,150196.33,65249.68,36.2
+2021,UF,BA,Baixa Renda,101-200 kWh,512860.75,852484.118,138.52
+2021,UF,BA,Baixa Renda,31-100 kWh,828529.17,707758.904,71.19
+2021,UF,BA,Baixa Renda,> 200 kWh,81941.83,210660.346,214.24
+2021,UF,BA,Convencional (Excepto Baixa Renda),0-30 kWh,792383.0,243485.644,25.61
+2021,UF,BA,Convencional (Excepto Baixa Renda),101-200 kWh,1086459.08,1830233.011,140.38
+2021,UF,BA,Convencional (Excepto Baixa Renda),201-300 kWh,308259.5,893961.946,241.67
+2021,UF,BA,Convencional (Excepto Baixa Renda),301-400 kWh,114497.25,473106.797,344.34
+2021,UF,BA,Convencional (Excepto Baixa Renda),31-100 kWh,1574075.5,1259497.047,66.68
+2021,UF,BA,Convencional (Excepto Baixa Renda),401-500 kWh,52305.0,279575.252,445.42
+2021,UF,BA,Convencional (Excepto Baixa Renda),501-1000 kWh,64883.08,514550.9,660.87
+2021,UF,BA,Convencional (Excepto Baixa Renda),> 1000 kWh,13653.67,300494.018,1834.03
+2021,UF,BA,Convencional (Excepto Baixa Renda),Alta Tensão,4.0,1023.409,21321.02
+2022,UF,BA,Baixa Renda,0-30 kWh,154184.0,74765.167,40.41
+2022,UF,BA,Baixa Renda,101-200 kWh,525894.67,976250.913,154.7
+2022,UF,BA,Baixa Renda,31-100 kWh,849725.08,810348.769,79.47
+2022,UF,BA,Baixa Renda,> 200 kWh,84046.83,241357.188,239.31
+2022,UF,BA,Convencional (Excepto Baixa Renda),0-30 kWh,811969.75,229070.231,23.51
+2022,UF,BA,Convencional (Excepto Baixa Renda),101-200 kWh,1113392.25,1721790.109,128.87
+2022,UF,BA,Convencional (Excepto Baixa Renda),201-300 kWh,315939.0,841053.858,221.84
+2022,UF,BA,Convencional (Excepto Baixa Renda),301-400 kWh,117341.08,445073.515,316.08
+2022,UF,BA,Convencional (Excepto Baixa Renda),31-100 kWh,1612575.25,1184660.338,61.22
+2022,UF,BA,Convencional (Excepto Baixa Renda),401-500 kWh,53610.83,263039.808,408.87
+2022,UF,BA,Convencional (Excepto Baixa Renda),501-1000 kWh,66507.25,484161.534,606.65
+2022,UF,BA,Convencional (Excepto Baixa Renda),> 1000 kWh,13997.83,282806.189,1683.63
+2022,UF,BA,Convencional (Excepto Baixa Renda),Alta Tensão,4.0,972.281,20255.85
+2023,UF,BA,Baixa Renda,0-30 kWh,158009.0,81390.407,42.92
+2023,UF,BA,Baixa Renda,101-200 kWh,539271.67,1063375.182,164.32
+2023,UF,BA,Baixa Renda,31-100 kWh,1070811.42,882059.98,68.64
+2023,UF,BA,Baixa Renda,> 200 kWh,86229.08,263094.706,254.26
+2023,UF,BA,Convencional (Excepto Baixa Renda),0-30 kWh,832306.33,237262.043,23.76
+2023,UF,BA,Convencional (Excepto Baixa Renda),101-200 kWh,941509.92,1783970.207,157.9
+2023,UF,BA,Convencional (Excepto Baixa Renda),201-300 kWh,323950.25,871410.218,224.16
+2023,UF,BA,Convencional (Excepto Baixa Renda),301-400 kWh,120323.08,461162.204,319.39
+2023,UF,BA,Convencional (Excepto Baixa Renda),31-100 kWh,1653195.75,1227224.458,61.86
+2023,UF,BA,Convencional (Excepto Baixa Renda),401-500 kWh,54975.0,272557.604,413.15
+2023,UF,BA,Convencional (Excepto Baixa Renda),501-1000 kWh,68195.17,501647.909,613.01
+2023,UF,BA,Convencional (Excepto Baixa Renda),> 1000 kWh,14360.0,293165.116,1701.28
+2023,UF,BA,Convencional (Excepto Baixa Renda),Alta Tensão,4.0,870.343,18132.15
+2024,UF,BA,Baixa Renda,0-30 kWh,161739.33,78919.049,40.66
+2024,UF,BA,Baixa Renda,101-200 kWh,552937.75,1150999.44,173.47
+2024,UF,BA,Baixa Renda,31-100 kWh,966174.58,855404.365,73.78
+2024,UF,BA,Baixa Renda,> 200 kWh,88451.92,255631.343,240.84
+2024,UF,BA,Convencional (Excepto Baixa Renda),0-30 kWh,852982.25,249096.711,24.34
+2024,UF,BA,Convencional (Excepto Baixa Renda),101-200 kWh,1095697.17,1879819.258,142.97
+2024,UF,BA,Convencional (Excepto Baixa Renda),201-300 kWh,332112.08,796693.342,199.91
+2024,UF,BA,Convencional (Excepto Baixa Renda),301-400 kWh,123352.0,484365.103,327.22
+2024,UF,BA,Convencional (Excepto Baixa Renda),31-100 kWh,1694427.25,1288657.414,63.38
+2024,UF,BA,Convencional (Excepto Baixa Renda),401-500 kWh,56368.83,286321.677,423.29
+2024,UF,BA,Convencional (Excepto Baixa Renda),501-1000 kWh,69923.67,526978.828,628.04
+2024,UF,BA,Convencional (Excepto Baixa Renda),> 1000 kWh,14730.0,308145.469,1743.3
+2024,UF,BA,Convencional (Excepto Baixa Renda),Alta Tensão,4.0,984.223,20504.65
+2025,UF,BA,Baixa Renda,0-30 kWh,391532.83,81566.457,17.36
+2025,UF,BA,Baixa Renda,101-200 kWh,677048.67,1128642.302,138.92
+2025,UF,BA,Baixa Renda,31-100 kWh,783360.5,649277.265,69.07
+2025,UF,BA,Baixa Renda,> 200 kWh,168320.17,568092.143,281.26
+2025,UF,BA,Convencional (Excepto Baixa Renda),0-30 kWh,1015620.0,240894.738,19.77
+2025,UF,BA,Convencional (Excepto Baixa Renda),101-200 kWh,1098773.92,1832738.458,139.0
+2025,UF,BA,Convencional (Excepto Baixa Renda),201-300 kWh,309346.08,893339.392,240.65
+2025,UF,BA,Convencional (Excepto Baixa Renda),301-400 kWh,105158.25,432690.914,342.89
+2025,UF,BA,Convencional (Excepto Baixa Renda),31-100 kWh,1499499.33,1188705.282,66.06
+2025,UF,BA,Convencional (Excepto Baixa Renda),401-500 kWh,45814.58,244330.619,444.42
+2025,UF,BA,Convencional (Excepto Baixa Renda),501-1000 kWh,53956.75,426269.746,658.35
+2025,UF,BA,Convencional (Excepto Baixa Renda),> 1000 kWh,14472.25,361365.331,2080.79
+2025,UF,BA,Convencional (Excepto Baixa Renda),Alta Tensão,10.92,901.205,6879.43
+2011,Região,Nordeste,Baixa Renda,TOTAL,8361704.58,7357127.0,73.32
+2011,Região,Nordeste,Convencional (Excepto Baixa Renda),TOTAL,7206913.83,12805412.0,148.07
+2012,Região,Nordeste,Baixa Renda,TOTAL,6731599.17,7160613.0,88.64
+2012,Região,Nordeste,Convencional (Excepto Baixa Renda),TOTAL,9344099.75,14234488.0,126.95
+2013,Região,Nordeste,Baixa Renda,TOTAL,7381796.5,8561433.0,96.65
+2013,Região,Nordeste,Convencional (Excepto Baixa Renda),TOTAL,9298934.17,15402529.0,138.03
+2014,Região,Nordeste,Baixa Renda,TOTAL,7577900.33,9146753.0,100.59
+2014,Região,Nordeste,Convencional (Excepto Baixa Renda),TOTAL,9700787.92,16349382.0,140.45
+2015,Região,Nordeste,Baixa Renda,TOTAL,5431697.42,6497732.0,99.69
+2015,Região,Nordeste,Convencional (Excepto Baixa Renda),TOTAL,12372514.83,19615796.0,132.12
+2016,Região,Nordeste,Baixa Renda,TOTAL,5097971.17,6134558.0,100.28
+2016,Região,Nordeste,Convencional (Excepto Baixa Renda),TOTAL,13188737.33,20775362.0,131.27
+2017,Região,Nordeste,Baixa Renda,TOTAL,5023507.58,5983835.0,99.26
+2017,Região,Nordeste,Convencional (Excepto Baixa Renda),TOTAL,13695791.42,21075207.0,128.23
+2018,Região,Nordeste,Baixa Renda,TOTAL,4879915.58,5909888.64,100.92
+2018,Região,Nordeste,Convencional (Excepto Baixa Renda),TOTAL,14164054.08,21930776.462,129.03
+2019,Região,Nordeste,Baixa Renda,TOTAL,4851949.71,6238584.167,107.15
+2019,Região,Nordeste,Convencional (Excepto Baixa Renda),TOTAL,14526091.02,22837198.833,131.01
+2020,Região,Nordeste,Baixa Renda,TOTAL,5662541.58,7324408.569,107.79
+2020,Região,Nordeste,Convencional (Excepto Baixa Renda),TOTAL,14084292.75,23286478.019,137.78
+2021,Região,Nordeste,Baixa Renda,TOTAL,6278437.15,8224817.839,109.17
+2021,Região,Nordeste,Convencional (Excepto Baixa Renda),TOTAL,13954015.6,23462604.114,140.12
+2022,Região,Nordeste,Baixa Renda,TOTAL,6762267.58,8944847.507,110.23
+2022,Região,Nordeste,Convencional (Excepto Baixa Renda),TOTAL,14206417.67,22770524.659,133.57
+2023,Região,Nordeste,Baixa Renda,TOTAL,7837696.42,10806499.521,114.9
+2023,Região,Nordeste,Convencional (Excepto Baixa Renda),TOTAL,13887868.92,23376363.261,140.27
+2024,Região,Nordeste,Baixa Renda,TOTAL,7975682.83,11637767.668,121.6
+2024,Região,Nordeste,Convencional (Excepto Baixa Renda),TOTAL,14417313.5,24959636.801,144.27
+2025,Região,Nordeste,Baixa Renda,TOTAL,8483442.33,12251940.911,120.35
+2025,Região,Nordeste,Convencional (Excepto Baixa Renda),TOTAL,14470759.5,24901448.316,143.4
+2011,Região,Nordeste,Total Residencial,TOTAL,15568618.42,20162539.0,107.92
+2012,Região,Nordeste,Total Residencial,TOTAL,16075698.92,21395101.0,110.91
+2013,Região,Nordeste,Total Residencial,TOTAL,16680730.67,23963962.0,119.72
+2014,Região,Nordeste,Total Residencial,TOTAL,17278688.25,25496135.0,122.97
+2015,Região,Nordeste,Total Residencial,TOTAL,17804212.25,26113528.0,122.23
+2016,Região,Nordeste,Total Residencial,TOTAL,18286708.5,26909920.0,122.63
+2017,Região,Nordeste,Total Residencial,TOTAL,18719299.0,27059042.0,120.46
+2018,Região,Nordeste,Total Residencial,TOTAL,19043969.67,27840665.102,121.83
+2019,Região,Nordeste,Total Residencial,TOTAL,19378040.73,29075783.0,125.04
+2020,Região,Nordeste,Total Residencial,TOTAL,19746834.33,30610886.588,129.18
+2021,Região,Nordeste,Total Residencial,TOTAL,20232452.75,31687421.953,130.51
+2022,Região,Nordeste,Total Residencial,TOTAL,20968685.25,31715372.166,126.04
+2023,Região,Nordeste,Total Residencial,TOTAL,21725565.33,34182862.782,131.12
+2024,Região,Nordeste,Total Residencial,TOTAL,22392996.33,36597404.469,136.19
+2025,Região,Nordeste,Total Residencial,TOTAL,22954201.83,37153389.227,134.88
+2020,Região,Nordeste,Baixa Renda,0-30 kWh,601854.5,589062.562,81.56
+2020,Região,Nordeste,Baixa Renda,101-200 kWh,2092787.83,3049546.251,121.43
+2020,Região,Nordeste,Baixa Renda,31-100 kWh,2512768.92,2433685.113,80.71
+2020,Região,Nordeste,Baixa Renda,> 200 kWh,455130.33,1252114.643,229.26
+2020,Região,Nordeste,Convencional (Excepto Baixa Renda),0-30 kWh,2578383.33,805468.499,26.03
+2020,Região,Nordeste,Convencional (Excepto Baixa Renda),101-200 kWh,4021350.58,6741859.7,139.71
+2020,Região,Nordeste,Convencional (Excepto Baixa Renda),201-300 kWh,1329386.33,3828412.123,239.99
+2020,Região,Nordeste,Convencional (Excepto Baixa Renda),301-400 kWh,481024.42,2229835.361,386.3
+2020,Região,Nordeste,Convencional (Excepto Baixa Renda),31-100 kWh,4936888.33,3955513.795,66.77
+2020,Região,Nordeste,Convencional (Excepto Baixa Renda),401-500 kWh,262715.08,1397181.226,443.19
+2020,Região,Nordeste,Convencional (Excepto Baixa Renda),501-1000 kWh,336266.17,2635558.787,653.14
+2020,Região,Nordeste,Convencional (Excepto Baixa Renda),> 1000 kWh,138183.25,1684664.727,1015.96
+2020,Região,Nordeste,Convencional (Excepto Baixa Renda),Alta Tensão,95.25,7983.801,6984.95
+2021,Região,Nordeste,Baixa Renda,0-30 kWh,662904.66,666161.077,83.74
+2021,Região,Nordeste,Baixa Renda,101-200 kWh,2338894.99,3417222.835,121.75
+2021,Região,Nordeste,Baixa Renda,31-100 kWh,2756414.81,2723575.31,82.34
+2021,Região,Nordeste,Baixa Renda,> 200 kWh,520222.69,1417858.617,227.12
+2021,Região,Nordeste,Convencional (Excepto Baixa Renda),0-30 kWh,2492272.76,802068.795,26.82
+2021,Região,Nordeste,Convencional (Excepto Baixa Renda),101-200 kWh,4025890.37,6806125.494,140.88
+2021,Região,Nordeste,Convencional (Excepto Baixa Renda),201-300 kWh,1343080.96,3871071.857,240.19
+2021,Região,Nordeste,Convencional (Excepto Baixa Renda),301-400 kWh,548511.34,2239102.478,340.18
+2021,Região,Nordeste,Convencional (Excepto Baixa Renda),31-100 kWh,4866308.39,3953447.598,67.7
+2021,Região,Nordeste,Convencional (Excepto Baixa Renda),401-500 kWh,263295.16,1387810.579,439.24
+2021,Região,Nordeste,Convencional (Excepto Baixa Renda),501-1000 kWh,333958.26,2611925.907,651.76
+2021,Região,Nordeste,Convencional (Excepto Baixa Renda),> 1000 kWh,80598.92,1782012.417,1842.47
+2021,Região,Nordeste,Convencional (Excepto Baixa Renda),Alta Tensão,99.43,9038.989,7575.49
+2022,Região,Nordeste,Baixa Renda,0-30 kWh,721409.42,677151.177,78.22
+2022,Região,Nordeste,Baixa Renda,101-200 kWh,2513479.92,3747866.872,124.26
+2022,Região,Nordeste,Baixa Renda,31-100 kWh,2957704.08,2941658.259,82.88
+2022,Região,Nordeste,Baixa Renda,> 200 kWh,569674.17,1578171.199,230.86
+2022,Região,Nordeste,Convencional (Excepto Baixa Renda),0-30 kWh,2697442.42,805422.313,24.88
+2022,Região,Nordeste,Convencional (Excepto Baixa Renda),101-200 kWh,4058211.75,6626070.308,136.06
+2022,Região,Nordeste,Convencional (Excepto Baixa Renda),201-300 kWh,1336303.92,3733998.016,232.86
+2022,Região,Nordeste,Convencional (Excepto Baixa Renda),301-400 kWh,536965.33,2129082.178,330.42
+2022,Região,Nordeste,Convencional (Excepto Baixa Renda),31-100 kWh,4909287.0,3859606.025,65.52
+2022,Região,Nordeste,Convencional (Excepto Baixa Renda),401-500 kWh,257644.33,1318957.137,426.61
+2022,Região,Nordeste,Convencional (Excepto Baixa Renda),501-1000 kWh,328601.08,2493029.673,632.23
+2022,Região,Nordeste,Convencional (Excepto Baixa Renda),> 1000 kWh,81853.0,1793828.646,1826.27
+2022,Região,Nordeste,Convencional (Excepto Baixa Renda),Alta Tensão,108.83,10530.363,8063.07
+2023,Região,Nordeste,Baixa Renda,0-30 kWh,927265.92,623270.123,56.01
+2023,Região,Nordeste,Baixa Renda,101-200 kWh,2859568.17,4619770.077,134.63
+2023,Região,Nordeste,Baixa Renda,31-100 kWh,3258378.5,3103550.051,79.37
+2023,Região,Nordeste,Baixa Renda,> 200 kWh,792483.83,2459909.27,258.67
+2023,Região,Nordeste,Convencional (Excepto Baixa Renda),0-30 kWh,2801320.75,793076.066,23.59
+2023,Região,Nordeste,Convencional (Excepto Baixa Renda),101-200 kWh,3780325.92,6554528.687,144.49
+2023,Região,Nordeste,Convencional (Excepto Baixa Renda),201-300 kWh,1347881.0,3847187.583,237.85
+2023,Região,Nordeste,Convencional (Excepto Baixa Renda),301-400 kWh,562623.25,2278194.378,337.44
+2023,Região,Nordeste,Convencional (Excepto Baixa Renda),31-100 kWh,4674451.58,3675369.592,65.52
+2023,Região,Nordeste,Convencional (Excepto Baixa Renda),401-500 kWh,275025.0,1438929.532,436.0
+2023,Região,Nordeste,Convencional (Excepto Baixa Renda),501-1000 kWh,355997.42,2763338.844,646.85
+2023,Região,Nordeste,Convencional (Excepto Baixa Renda),> 1000 kWh,90113.92,2014065.178,1862.52
+2023,Região,Nordeste,Convencional (Excepto Baixa Renda),Alta Tensão,130.08,11673.401,7478.16
+2024,Região,Nordeste,Baixa Renda,0-30 kWh,965303.5,632462.25,54.6
+2024,Região,Nordeste,Baixa Renda,101-200 kWh,3027823.83,4997940.672,137.56
+2024,Região,Nordeste,Baixa Renda,31-100 kWh,3032362.25,3026733.37,83.18
+2024,Região,Nordeste,Baixa Renda,> 200 kWh,950193.25,2980631.376,261.41
+2024,Região,Nordeste,Convencional (Excepto Baixa Renda),0-30 kWh,2777723.42,812429.316,24.37
+2024,Região,Nordeste,Convencional (Excepto Baixa Renda),101-200 kWh,4104479.17,6852785.505,139.13
+2024,Região,Nordeste,Convencional (Excepto Baixa Renda),201-300 kWh,1460490.42,4025766.462,229.7
+2024,Região,Nordeste,Convencional (Excepto Baixa Renda),301-400 kWh,623550.75,2503766.28,334.61
+2024,Região,Nordeste,Convencional (Excepto Baixa Renda),31-100 kWh,4625283.92,3699631.859,66.66
+2024,Região,Nordeste,Convencional (Excepto Baixa Renda),401-500 kWh,311094.08,1612014.262,431.81
+2024,Região,Nordeste,Convencional (Excepto Baixa Renda),501-1000 kWh,409720.42,3152229.542,641.13
+2024,Região,Nordeste,Convencional (Excepto Baixa Renda),> 1000 kWh,104786.67,2285836.741,1817.85
+2024,Região,Nordeste,Convencional (Excepto Baixa Renda),Alta Tensão,184.67,15176.834,6848.75
+2025,Região,Nordeste,Baixa Renda,0-30 kWh,1364301.92,287659.112,17.57
+2025,Região,Nordeste,Baixa Renda,101-200 kWh,3165118.0,5390593.157,141.93
+2025,Região,Nordeste,Baixa Renda,31-100 kWh,2789108.83,2354631.023,70.35
+2025,Região,Nordeste,Baixa Renda,> 200 kWh,1164913.58,4219057.619,301.81
+2025,Região,Nordeste,Convencional (Excepto Baixa Renda),0-30 kWh,3153307.25,841463.0,22.24
+2025,Região,Nordeste,Convencional (Excepto Baixa Renda),101-200 kWh,4087117.5,6851620.425,139.7
+2025,Região,Nordeste,Convencional (Excepto Baixa Renda),201-300 kWh,1449721.58,4190711.1,240.89
+2025,Região,Nordeste,Convencional (Excepto Baixa Renda),301-400 kWh,611914.83,2461573.544,335.23
+2025,Região,Nordeste,Convencional (Excepto Baixa Renda),31-100 kWh,4387872.08,3613675.825,68.63
+2025,Região,Nordeste,Convencional (Excepto Baixa Renda),401-500 kWh,294558.75,1558262.906,440.85
+2025,Região,Nordeste,Convencional (Excepto Baixa Renda),501-1000 kWh,383188.17,3003467.162,653.17
+2025,Região,Nordeste,Convencional (Excepto Baixa Renda),> 1000 kWh,102869.25,2365051.508,1915.9
+2025,Região,Nordeste,Convencional (Excepto Baixa Renda),Alta Tensão,210.08,15622.846,6197.08
+2011,País,Brasil,Baixa Renda,TOTAL,16045512.5,15702681.0,81.55
+2011,País,Brasil,Convencional (Excepto Baixa Renda),TOTAL,43041810.92,96267985.0,186.38
+2012,País,Brasil,Baixa Renda,TOTAL,10667267.0,13668409.722,106.78
+2012,País,Brasil,Convencional (Excepto Baixa Renda),TOTAL,50147148.67,103977439.803,172.79
+2013,País,Brasil,Baixa Renda,TOTAL,12126179.5,16742321.0,115.06
+2013,País,Brasil,Convencional (Excepto Baixa Renda),TOTAL,50736304.17,108165641.0,177.66
+2014,País,Brasil,Baixa Renda,TOTAL,12984955.17,18849300.194,120.97
+2014,País,Brasil,Convencional (Excepto Baixa Renda),TOTAL,52047298.66,113452549.806,181.65
+2015,País,Brasil,Baixa Renda,TOTAL,9655970.16,13835028.817,119.4
+2015,País,Brasil,Convencional (Excepto Baixa Renda),TOTAL,57243176.68,117354739.253,170.84
+2016,País,Brasil,Baixa Renda,TOTAL,9314893.17,13329203.0,119.25
+2016,País,Brasil,Convencional (Excepto Baixa Renda),TOTAL,59275086.33,119542882.0,168.06
+2017,País,Brasil,Baixa Renda,TOTAL,8947444.71,12865644.997,119.83
+2017,País,Brasil,Convencional (Excepto Baixa Renda),TOTAL,61122713.7,121502853.003,165.65
+2018,País,Brasil,Baixa Renda,TOTAL,8874955.63,12766540.357,119.87
+2018,País,Brasil,Convencional (Excepto Baixa Renda),TOTAL,62651379.21,124933063.814,166.17
+2019,País,Brasil,Baixa Renda,TOTAL,8934238.62,12968780.916,120.97
+2019,País,Brasil,Convencional (Excepto Baixa Renda),TOTAL,63899700.69,129442343.691,168.81
+2020,País,Brasil,Baixa Renda,TOTAL,10806077.08,16500380.879,127.25
+2020,País,Brasil,Convencional (Excepto Baixa Renda),TOTAL,62836656.58,131210206.0,174.01
+2021,País,Brasil,Baixa Renda,TOTAL,12345030.01,19001319.616,128.27
+2021,País,Brasil,Convencional (Excepto Baixa Renda),TOTAL,63035164.74,131833797.69,174.29
+2022,País,Brasil,Baixa Renda,TOTAL,13997514.58,21716552.452,129.29
+2022,País,Brasil,Convencional (Excepto Baixa Renda),TOTAL,63805192.25,130603881.23,170.58
+2023,País,Brasil,Baixa Renda,TOTAL,16904306.22,27857658.629,137.33
+2023,País,Brasil,Convencional (Excepto Baixa Renda),TOTAL,62994889.95,137356897.319,181.7
+2024,País,Brasil,Baixa Renda,TOTAL,17581450.67,30406078.592,144.12
+2024,País,Brasil,Convencional (Excepto Baixa Renda),TOTAL,64275458.08,146222066.967,189.58
+2025,País,Brasil,Baixa Renda,TOTAL,18317187.25,31415983.168,142.93
+2025,País,Brasil,Convencional (Excepto Baixa Renda),TOTAL,65174885.42,148232323.175,189.53
+2011,País,Brasil,Total Residencial,TOTAL,59087323.42,111970666.0,157.92
+2012,País,Brasil,Total Residencial,TOTAL,60814415.67,117645849.525,161.21
+2013,País,Brasil,Total Residencial,TOTAL,62862483.67,124907962.0,165.58
+2014,País,Brasil,Total Residencial,TOTAL,65032253.83,132301850.0,169.53
+2015,País,Brasil,Total Residencial,TOTAL,66899146.83,131189768.07,163.42
+2016,País,Brasil,Total Residencial,TOTAL,68589979.5,132872085.0,161.43
+2017,País,Brasil,Total Residencial,TOTAL,70070158.42,134368498.0,159.8
+2018,País,Brasil,Total Residencial,TOTAL,71526334.83,137699604.171,160.43
+2019,País,Brasil,Total Residencial,TOTAL,72833939.31,142411124.607,162.94
+2020,País,Brasil,Total Residencial,TOTAL,73642733.67,147710586.879,167.15
+2021,País,Brasil,Total Residencial,TOTAL,75380194.75,150835117.306,166.75
+2022,País,Brasil,Total Residencial,TOTAL,77802706.83,152320433.682,163.15
+2023,País,Brasil,Total Residencial,TOTAL,79899196.17,165214555.948,172.32
+2024,País,Brasil,Total Residencial,TOTAL,81856908.75,176628145.559,179.81
+2025,País,Brasil,Total Residencial,TOTAL,83492072.67,179648306.343,179.31
+2020,País,Brasil,Baixa Renda,0-30 kWh,1247466.5,862429.03,57.61
+2020,País,Brasil,Baixa Renda,101-200 kWh,4218732.67,6722891.386,132.8
+2020,País,Brasil,Baixa Renda,31-100 kWh,3802480.42,3778617.727,82.81
+2020,País,Brasil,Baixa Renda,> 200 kWh,1537397.5,5136442.736,278.42
+2020,País,Brasil,Convencional (Excepto Baixa Renda),0-30 kWh,8614327.92,2279677.812,22.05
+2020,País,Brasil,Convencional (Excepto Baixa Renda),101-200 kWh,20096579.75,36342287.608,150.7
+2020,País,Brasil,Convencional (Excepto Baixa Renda),201-300 kWh,9659973.83,28581981.506,246.57
+2020,País,Brasil,Convencional (Excepto Baixa Renda),301-400 kWh,3777453.25,16322289.096,360.08
+2020,País,Brasil,Convencional (Excepto Baixa Renda),31-100 kWh,16721054.92,13950922.944,69.53
+2020,País,Brasil,Convencional (Excepto Baixa Renda),401-500 kWh,1658367.75,9128751.039,458.72
+2020,País,Brasil,Convencional (Excepto Baixa Renda),501-1000 kWh,1818138.67,14715946.773,674.5
+2020,País,Brasil,Convencional (Excepto Baixa Renda),> 1000 kWh,490082.17,9823030.127,1670.3
+2020,País,Brasil,Convencional (Excepto Baixa Renda),Alta Tensão,678.33,65319.095,8024.46
+2021,País,Brasil,Baixa Renda,0-30 kWh,1437923.91,1017141.039,58.95
+2021,País,Brasil,Baixa Renda,101-200 kWh,4815954.34,7655654.752,132.47
+2021,País,Brasil,Baixa Renda,31-100 kWh,4272100.47,4338981.036,84.64
+2021,País,Brasil,Baixa Renda,> 200 kWh,1819051.3,5989542.789,274.39
+2021,País,Brasil,Convencional (Excepto Baixa Renda),0-30 kWh,8384295.88,2280406.016,22.67
+2021,País,Brasil,Convencional (Excepto Baixa Renda),101-200 kWh,20389620.26,36849892.398,150.61
+2021,País,Brasil,Convencional (Excepto Baixa Renda),201-300 kWh,9627081.56,28346689.338,245.37
+2021,País,Brasil,Convencional (Excepto Baixa Renda),301-400 kWh,3786131.99,15987120.749,351.88
+2021,País,Brasil,Convencional (Excepto Baixa Renda),31-100 kWh,16935661.93,14456616.425,71.13
+2021,País,Brasil,Convencional (Excepto Baixa Renda),401-500 kWh,1628707.42,8906409.593,455.7
+2021,País,Brasil,Convencional (Excepto Baixa Renda),501-1000 kWh,1803358.47,14564638.053,673.03
+2021,País,Brasil,Convencional (Excepto Baixa Renda),> 1000 kWh,479515.87,10362251.953,1800.82
+2021,País,Brasil,Convencional (Excepto Baixa Renda),Alta Tensão,791.35,79773.165,8400.51
+2022,País,Brasil,Baixa Renda,0-30 kWh,1673248.5,1116504.235,55.61
+2022,País,Brasil,Baixa Renda,101-200 kWh,5457789.33,8781147.08,134.08
+2022,País,Brasil,Baixa Renda,31-100 kWh,4794085.75,4906879.633,85.29
+2022,País,Brasil,Baixa Renda,> 200 kWh,2072391.0,6912021.504,277.94
+2022,País,Brasil,Convencional (Excepto Baixa Renda),0-30 kWh,8699407.92,2449033.49,23.46
+2022,País,Brasil,Convencional (Excepto Baixa Renda),101-200 kWh,20626329.25,36671746.302,148.16
+2022,País,Brasil,Convencional (Excepto Baixa Renda),201-300 kWh,9558596.33,27663244.993,241.17
+2022,País,Brasil,Convencional (Excepto Baixa Renda),301-400 kWh,3702194.75,15371217.475,345.99
+2022,País,Brasil,Convencional (Excepto Baixa Renda),31-100 kWh,17411218.33,14890750.607,71.27
+2022,País,Brasil,Convencional (Excepto Baixa Renda),401-500 kWh,1584960.75,8533095.593,448.65
+2022,País,Brasil,Convencional (Excepto Baixa Renda),501-1000 kWh,1765437.42,14076291.771,664.44
+2022,País,Brasil,Convencional (Excepto Baixa Renda),> 1000 kWh,456055.17,10812981.829,1975.82
+2022,País,Brasil,Convencional (Excepto Baixa Renda),Alta Tensão,992.33,135519.17,11380.51
+2023,País,Brasil,Baixa Renda,0-30 kWh,2269150.95,864163.498,31.74
+2023,País,Brasil,Baixa Renda,101-200 kWh,6379479.11,10977022.572,143.39
+2023,País,Brasil,Baixa Renda,31-100 kWh,5343659.33,4902181.82,76.45
+2023,País,Brasil,Baixa Renda,> 200 kWh,2912016.83,11114290.739,318.06
+2023,País,Brasil,Convencional (Excepto Baixa Renda),0-30 kWh,8772217.19,2538643.726,24.12
+2023,País,Brasil,Convencional (Excepto Baixa Renda),101-200 kWh,20264428.7,36836061.789,151.48
+2023,País,Brasil,Convencional (Excepto Baixa Renda),201-300 kWh,9470486.14,28577015.395,251.46
+2023,País,Brasil,Convencional (Excepto Baixa Renda),301-400 kWh,3853074.44,16400959.308,354.72
+2023,País,Brasil,Convencional (Excepto Baixa Renda),31-100 kWh,16474247.79,14863281.634,75.18
+2023,País,Brasil,Convencional (Excepto Baixa Renda),401-500 kWh,1697641.74,9389026.345,460.89
+2023,País,Brasil,Convencional (Excepto Baixa Renda),501-1000 kWh,1900430.15,15919347.447,698.06
+2023,País,Brasil,Convencional (Excepto Baixa Renda),> 1000 kWh,561223.05,12694103.417,1884.89
+2023,País,Brasil,Convencional (Excepto Baixa Renda),Alta Tensão,1140.75,138458.258,10114.56
+2024,País,Brasil,Baixa Renda,0-30 kWh,2443061.16,886902.591,30.25
+2024,País,Brasil,Baixa Renda,101-200 kWh,6617512.42,11523296.773,145.11
+2024,País,Brasil,Baixa Renda,31-100 kWh,5091149.48,4812724.065,78.78
+2024,País,Brasil,Baixa Renda,> 200 kWh,3429727.61,13183155.163,320.32
+2024,País,Brasil,Convencional (Excepto Baixa Renda),0-30 kWh,8625900.67,2500549.559,24.16
+2024,País,Brasil,Convencional (Excepto Baixa Renda),101-200 kWh,20325123.62,36826665.14,150.99
+2024,País,Brasil,Convencional (Excepto Baixa Renda),201-300 kWh,9964124.7,29859759.281,249.73
+2024,País,Brasil,Convencional (Excepto Baixa Renda),301-400 kWh,4225040.49,18122374.143,357.44
+2024,País,Brasil,Convencional (Excepto Baixa Renda),31-100 kWh,16092752.18,14981721.623,77.58
+2024,País,Brasil,Convencional (Excepto Baixa Renda),401-500 kWh,2187807.95,10712692.41,408.05
+2024,País,Brasil,Convencional (Excepto Baixa Renda),501-1000 kWh,2235583.15,18476552.039,688.73
+2024,País,Brasil,Convencional (Excepto Baixa Renda),> 1000 kWh,617783.72,14586973.309,1967.65
+2024,País,Brasil,Convencional (Excepto Baixa Renda),Alta Tensão,1341.58,154779.463,9614.23
+2025,País,Brasil,Baixa Renda,0-30 kWh,3005710.42,561644.318,15.57
+2025,País,Brasil,Baixa Renda,101-200 kWh,6701184.25,11947366.018,148.57
+2025,País,Brasil,Baixa Renda,31-100 kWh,4839828.92,4191458.161,72.17
+2025,País,Brasil,Baixa Renda,> 200 kWh,3770463.67,14715514.671,325.24
+2025,País,Brasil,Convencional (Excepto Baixa Renda),0-30 kWh,8837166.17,3822054.33,36.04
+2025,País,Brasil,Convencional (Excepto Baixa Renda),101-200 kWh,20598265.33,36963308.371,149.54
+2025,País,Brasil,Convencional (Excepto Baixa Renda),201-300 kWh,10042206.25,30348849.913,251.84
+2025,País,Brasil,Convencional (Excepto Baixa Renda),301-400 kWh,4192784.58,17918259.827,356.13
+2025,País,Brasil,Convencional (Excepto Baixa Renda),31-100 kWh,16831187.17,16034816.27,79.39
+2025,País,Brasil,Convencional (Excepto Baixa Renda),401-500 kWh,1872723.92,10466205.363,465.73
+2025,País,Brasil,Convencional (Excepto Baixa Renda),501-1000 kWh,2187476.5,18037103.701,687.14
+2025,País,Brasil,Convencional (Excepto Baixa Renda),> 1000 kWh,611247.83,14458007.712,1971.11
+2025,País,Brasil,Convencional (Excepto Baixa Renda),Alta Tensão,1827.67,183717.688,8376.7

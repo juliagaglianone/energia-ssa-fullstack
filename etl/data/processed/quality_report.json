@@ -1,0 +1,354 @@
+{
+  "execution_date": "2026-11-29",
+  "ibge_bairros": {
+    "salvador_bairros_count": 170,
+    "target_bairros_found": [
+      "Beiru / Tancredo Neves",
+      "Pernambués"
+    ],
+    "salvador_pop_total": 2417678.0,
+    "salvador_dppo_total": 958539.0,
+    "suppressed_or_missing_columns": {
+      "v0001": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "v0002": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "v0005": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "v0007": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V01006": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V01007": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V01008": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V01031": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V01032": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V01033": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V01040": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V01041": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00856": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00857": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00900": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00901": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00001": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00021": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00022": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00023": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00024": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00025": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00026": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00047": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00049": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00050": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00052": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00111": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00199": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00200": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00201": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00309": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00310": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00311": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00312": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00313": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00314": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00315": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00316": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00397": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00398": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00399": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00400": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00401": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V00402": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V01317": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V01318": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V01319": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V01320": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V01321": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V06001": {
+        "suppressed_or_dot": 0,
+        "null_after_cast": 1
+      },
+      "V06002": {
+        "suppressed_or_dot": 0,
+        "null_after_cast": 1
+      },
+      "V06004": {
+        "suppressed_or_dot": 0,
+        "null_after_cast": 1
+      },
+      "V06006": {
+        "suppressed_or_dot": 0,
+        "null_after_cast": 1
+      },
+      "V05000": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V05006": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V05007": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V05009": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V05010": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V05012": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V05013": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V05021": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V05022": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V05030": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V05031": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V05032": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      },
+      "V05033": {
+        "suppressed_or_dot": 1,
+        "null_after_cast": 1
+      }
+    }
+  },
+  "ibge_setores": {
+    "setores_total": 172,
+    "beiru_setores": 72,
+    "pernambues_setores": 100,
+    "setores_renda_suprimida": 1
+  },
+  "ipea": {
+    "ipea_salvador_udhs_count": 8,
+    "ipea_udh_names": [
+      "Arenoso / Beiru-Tancredo Neves / Engomadeira",
+      "Beiru-Tancredo Neves : Condominio Arvoredo 1",
+      "Beiru-Tancredo Neves : Condominio Arvoredo 2",
+      "Caminho das Árvores / Pernambués : Estação Rodoviária / Vivendas do Iguatemi",
+      "Pernambués / Resgate : Centro Social Urbano de Pernambués",
+      "Pernambués : 1ª Cipm",
+      "Pernambués : Baixa do Manu / Alto da Ventosa",
+      "Pernambués : Horto Bela Vista"
+    ],
+    "ipea_years_uf_br": [
+      2000,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022
+    ],
+    "ipea_years_mun_udh": [
+      2000,
+      2010
+    ]
+  },
+  "epe": {
+    "epe_total_rows_raw": 423751,
+    "epe_residencial_rows_raw": 118232,
+    "epe_years": [
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "epe_processed_rows": 369
+  },
+  "output_row_counts": {
+    "territories": 183,
+    "fontes": 6,
+    "indicadores": 37,
+    "observacoes": 4997,
+    "analyses": 8,
+    "epe_energia_series": 369,
+    "ievs_sensibilidade": 8,
+    "ievs_bairros": 170,
+    "setores_censitarios": 172
+  }
+}
