@@ -115,12 +115,12 @@ Status: ✅ concluído · 🔄 em revisão (PR aberto) · ⏳ a fazer.
 | 10 | Mapa coroplético de bairros e setores | Davi Santana | `4b21cab` | ✅ |
 | 11 | Relatório das 8 questões e página de metodologia | Angelo Ribeiro | `4661d81` | ✅ |
 | 12 | Troca do mapa base (CARTO → Esri World Light Gray) | Júlia Gaglianone | `65a29b9` | ✅ |
-| 13 | README: deploy, execução local e variáveis de ambiente | Júlia Gaglianone | `feature/readme-e-docs` | 🔄 |
-| 14 | Seletor de bairro na Visão Geral (Tela 1) | Angelo Ribeiro | `feature/seletor-bairro` | 🔄 |
-| 15 | Consultas SQL de exemplo (`supabase/queries.sql`) | Angelo Ribeiro | `feature/consultas-sql` | 🔄 |
-| 16 | Testes unitários, smoke test e checklist manual | Angelo Ribeiro | `feature/testes` | 🔄 |
-| 17 | Backlog do projeto no README | Angelo Ribeiro | `feature/backlog` | 🔄 |
-| 18 | Merge de `develop` na `main` e validação do deploy | A definir | `develop` → `main` | ⏳ |
+| 13 | README: deploy, execução local e variáveis de ambiente | Júlia Gaglianone | PR #1 | ✅ |
+| 14 | Seletor de bairro na Visão Geral (Tela 1) | Angelo Ribeiro | PR #2 | ✅ |
+| 15 | Consultas SQL de exemplo (`supabase/queries.sql`) | Angelo Ribeiro | PR #3 | ✅ |
+| 16 | Testes unitários, smoke test e checklist manual | Angelo Ribeiro | PR #4 | ✅ |
+| 17 | Backlog do projeto no README | Angelo Ribeiro | PR #5 | ✅ |
+| 18 | Merge de `develop` na `main` e validação do deploy (smoke test 11/11) | Angelo Ribeiro | PR #6 | ✅ |
 | 19 | Slides da apresentação (Etapa 8) | A definir | — | ⏳ |
 | 20 | Roteiro da demonstração ao vivo (Etapa 8) | A definir | — | ⏳ |
 
