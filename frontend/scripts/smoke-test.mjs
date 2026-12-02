@@ -39,7 +39,14 @@ const PAGES = [
   { path: "/mapa", expect: ["Mapa Interativo"] },
   {
     path: "/analise",
-    expect: ["Top 30 Bairros", "Ilha de Maré", "bairros-alvo fora do Top 30"],
+    expect: [
+      "Top 30 Bairros",
+      "Ilha de Maré",
+      "bairros-alvo fora do Top 30",
+      // Tela 2: diferenças absolutas e percentuais
+      "Diferenças entre os territórios",
+      "p.p.",
+    ],
   },
   { path: "/energia", expect: ["Séries Históricas", "Bahia · Baixa Renda"] },
   { path: "/relatorio", expect: ["Perfil demográfico", "Priorização de intervenções"] },

@@ -14,6 +14,7 @@ import {
   ComparativeRow,
   RadarRow,
 } from "@/components/ComparativeCharts";
+import { DiferencasTerritoriais } from "@/components/DiferencasTerritoriais";
 
 export const dynamic = "force-dynamic";
 
@@ -159,6 +160,12 @@ export default async function AnalisePage() {
       </div>
 
       <ComparativeCharts barData={barData} radarData={radarData} />
+
+      <DiferencasTerritoriais
+        beiru={beiru}
+        pernambues={pernambues}
+        salvador={ssaMap}
+      />
 
       <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div className="border-b border-slate-200 px-6 py-4">
