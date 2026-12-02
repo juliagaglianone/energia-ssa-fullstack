@@ -66,19 +66,42 @@ Conferir no navegador antes de cada merge na `main`, em tela de computador e de 
 
 | # | Página | Passo | Resultado esperado |
 |---|---|---|---|
-| 1 | Visão Geral | Abrir `/` | Cards e quadro comparativo de Beiru / Tancredo Neves e Pernambués com números (nenhum "—") |
+| 1 | Visão Geral | Abrir `/` | Cards e quadro comparativo de Beiru / Tancredo Neves e Pernambués com números (nenhum "—"), fonte e ano em cada linha |
 | 2 | Visão Geral | Trocar o "Bairro principal" para Barra | URL passa a ter `?bairro=2927408015`; card, cabeçalho e valores mudam para Barra |
 | 3 | Visão Geral | Abrir a URL copiada em outra aba | A mesma comparação aparece |
 | 4 | Visão Geral | Usar o botão voltar do navegador | Seletores e valores voltam à seleção anterior |
-| 5 | Mapa | Abrir `/mapa` e trocar o indicador | As cores do mapa mudam |
+| 5 | Mapa | Abrir `/mapa` e trocar o indicador | As cores do mapa mudam e a legenda mostra os limites da escala (do menor para o maior valor) |
 | 6 | Mapa | Passar o cursor sobre um bairro | O painel "Inspeção Territorial" mostra os dados do bairro |
 | 7 | Mapa | Clicar em Pernambués | O mapa alterna para os 172 setores censitários |
-| 8 | Análise | Abrir `/analise` | Gráfico de barras, radar e tabela Top 30 renderizados |
-| 9 | Energia | Abrir `/energia` | Séries EPE 2011–2025 e IVS do IPEA, com o aviso de escala visível |
-| 10 | Relatório | Abrir `/relatorio` | 8 questões e tabela de sensibilidade com 8 linhas |
-| 11 | Metodologia | Abrir `/metodologia` | 6 fontes com link e dicionário com 37 indicadores |
+| 8 | Análise | Abrir `/analise` | Gráfico de barras, radar, tabela de diferenças (p.p. e %) e tabela Top 30 com os bairros-alvo ao final |
+| 9 | Energia | Abrir `/energia` | Consumidores e consumo da Bahia, faixas de consumo, séries EPE 2011–2025, IVS do IPEA e a seção "Escala local" com as UDHs |
+| 10 | Relatório | Abrir `/relatorio` | 8 questões, tabela de sensibilidade com 8 linhas, conclusões e limitações |
+| 11 | Metodologia | Abrir `/metodologia` | 6 fontes com data de acesso e arquivos, links do pipeline e dicionário com 37 indicadores (unidade, fonte e período) |
 | 12 | Navegação | Abrir o menu em tela estreita (até 768 px) | O botão "Menu" abre e fecha a navegação |
 | 13 | Erro | Abrir `/rota-inexistente` | Página 404 |
+
+## Atendimento à Situação de Aprendizagem
+
+Onde cada requisito do enunciado está atendido:
+
+| Requisito | Onde está |
+|---|---|
+| Tela 1 – Visão geral: população, domicílios, rendimento e infraestrutura; seleção de bairro; fonte e ano visíveis | `/`: seletores de bairro (170 bairros) e quadro comparativo com colunas Fonte e Ano |
+| Tela 2 – Comparativo territorial: barras, tabelas e diferenças absolutas/percentuais | `/analise`: gráfico de barras, radar, tabela de diferenças (p.p. e %) e ranking dos 170 bairros |
+| Tela 3 – Mapa: limites oficiais, camadas temáticas, legendas e setores censitários | `/mapa`: malha IBGE 2022 dos 170 bairros e 172 setores, 6 camadas e legenda com a escala |
+| Tela 4 – Análise energética: consumo e consumidores da Bahia, estadual x local | `/energia`: seções "Escala estadual" (EPE) e "Escala local" (UDHs do IPEA) |
+| Tela 5 – Metodologia: dicionário, fórmulas, datas, escala, arquivos e limitações | `/metodologia`: fontes com data de acesso e arquivos, links do pipeline e dicionário de 37 indicadores |
+| Etapa 1 – Repositório, backlog, README e branches `main`, `develop` e `feature/*` | Este README (seções Fluxo de Git e Backlog) |
+| Etapa 2 – Catálogo de ao menos 12 indicadores | 37 indicadores na tabela `indicadores`, exibidos em `/metodologia` |
+| Etapa 3 – ETL reprodutível e relatório de qualidade | `etl/` e `etl/data/processed/relatorio_qualidade_etl.md` |
+| Etapa 4 – Supabase: esquema, dados reais, consultas e permissões | `supabase/migrations/`, `supabase/queries.sql` e RLS somente leitura |
+| Etapa 5 – Interface funcional e responsiva conectada ao Supabase | `frontend/` (todas as páginas consultam o Supabase no servidor) |
+| Etapa 6 – Pelo menos 6 visualizações | 8 gráficos (barras, radar, consumidores, faixas de consumo, Tarifa Social, consumo médio, IVS) e o mapa |
+| Etapa 7 – Deploy na Vercel com atualização por commit | https://energia-ssa-fullstack.vercel.app, deploy automático a cada push na `main` |
+| Etapa 8 – Relatório, apresentação e demonstração | `/relatorio` (8 questões, sensibilidade, conclusões e limitações) e `docs/roteiro-demo.md` |
+| Desafio analítico (8 questões) | `/relatorio`, a partir da tabela `analyses` |
+| IEVS exploratório: variáveis, normalização, pesos e sensibilidade | Fórmulas em `/metodologia`, 4 cenários em `/relatorio`, cálculo em `etl/run_etl.py` |
+| Chaves privilegiadas fora do frontend | Só a chave anon é usada; o banco é somente leitura via RLS |
 
 ## Decisões de stack
 
@@ -127,6 +150,14 @@ Status: ✅ concluído · 🔄 em revisão (PR aberto) · ⏳ a fazer.
 | 21 | Card da EPE na Visão Geral com o último ano do Anuário | Angelo Ribeiro | `fix/home-epe-ultimo-ano` | ✅ |
 | 22 | Bairros-alvo destacados na tabela de ranking da Análise | Angelo Ribeiro | `fix/analise-destaque-alvos` | ✅ |
 | 23 | Limpeza do frontend (dependência sem uso e README padrão) | Angelo Ribeiro | `chore/limpeza-frontend` | ✅ |
+| 24 | Tela 1: fonte e ano de cada indicador | Angelo Ribeiro | `feat/visao-geral-fonte-ano` | ✅ |
+| 25 | Tela 2: diferenças absolutas e percentuais entre territórios | Angelo Ribeiro | `feat/comparativo-diferencas` | ✅ |
+| 26 | Tela 3: legenda do mapa com a escala e a fonte | Angelo Ribeiro | `fix/mapa-legenda` | ✅ |
+| 27 | Tela 4: consumidores da Bahia, faixas de consumo e escala local | Angelo Ribeiro | `feat/energia-consumidores` | ✅ |
+| 28 | Tela 5: datas de acesso, arquivos e período dos indicadores | Angelo Ribeiro | `feat/metodologia-rastreabilidade` | ✅ |
+| 29 | Relatório: conclusões e limitações | Angelo Ribeiro | `feat/relatorio-conclusoes` | ✅ |
+| 30 | README: atendimento a cada requisito do enunciado | Angelo Ribeiro | `docs/requisitos` | ✅ |
+| 31 | Mapa sem polígonos em produção (worker do MapLibre não encontrado) | Angelo Ribeiro | `fix/mapa-worker` | ✅ |
 
 ## Equipe
 

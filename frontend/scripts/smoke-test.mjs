@@ -23,6 +23,8 @@ const PAGES = [
       /<th[^>]*>Pernambués<\/th>/,
       // Card da EPE usa o último ano do Anuário, igual à página /energia
       /Contexto Estadual \(EPE (<!-- -->)?2025/,
+      // Tela 1: fonte e ano visíveis em cada indicador
+      "IBGE · Censo (Entorno)",
     ],
   },
   {
@@ -37,11 +39,51 @@ const PAGES = [
   { path: "/mapa", expect: ["Mapa Interativo"] },
   {
     path: "/analise",
-    expect: ["Top 30 Bairros", "Ilha de Maré", "bairros-alvo fora do Top 30"],
+    expect: [
+      "Top 30 Bairros",
+      "Ilha de Maré",
+      "bairros-alvo fora do Top 30",
+      // Tela 2: diferenças absolutas e percentuais
+      "Diferenças entre os territórios",
+      "p.p.",
+    ],
   },
-  { path: "/energia", expect: ["Séries Históricas", "Bahia · Baixa Renda"] },
-  { path: "/relatorio", expect: ["Perfil demográfico", "Priorização de intervenções"] },
-  { path: "/metodologia", expect: ["Catálogo de Fontes Oficiais", "Atlas da Vulnerabilidade Social"] },
+  {
+    path: "/energia",
+    expect: [
+      "Séries Históricas",
+      "Bahia · Baixa Renda",
+      // Tela 4: consumidores da Bahia e separação estadual x local
+      "Bahia · Consumidores Residenciais",
+      "Consumidores Residenciais por Faixa de Consumo",
+      "Acesso à energia elétrica nos bairros-alvo",
+      "Arenoso / Beiru-Tancredo Neves / Engomadeira",
+    ],
+  },
+  {
+    path: "/relatorio",
+    expect: [
+      "Perfil demográfico",
+      "Priorização de intervenções",
+      // Relatório comparativo com conclusões e limitações
+      "Conclusões",
+      "Limitações",
+      // Posições de Beiru / TN nos 4 cenários, calculadas da tabela de sensibilidade
+      /posições(<!-- -->|\s)*44–51/,
+    ],
+  },
+  {
+    path: "/metodologia",
+    expect: [
+      "Catálogo de Fontes Oficiais",
+      "Atlas da Vulnerabilidade Social",
+      // Tela 5: datas, arquivos, unidade e período de cada indicador
+      "Acesso em: ",
+      "Arquivos utilizados",
+      "relatorio_qualidade_etl.md",
+      "Fonte · Período",
+    ],
+  },
 ];
 
 // Conta códigos únicos: bairros insulares (ex.: Ilha dos Frades) têm mais de um polígono.
@@ -92,6 +134,15 @@ for (const geo of GEOJSON) {
     }
   });
 }
+
+// Sem o worker o mapa carrega só o fundo, sem os polígonos dos bairros
+await check("GET /maplibre-gl-worker.mjs (worker do mapa)", async () => {
+  const res = await get("/maplibre-gl-worker.mjs");
+  const tipo = res.headers.get("content-type") ?? "";
+  if (!tipo.includes("javascript")) {
+    throw new Error(`content-type "${tipo}" (esperado JavaScript)`);
+  }
+});
 
 await check("GET /rota-inexistente retorna 404", async () => {
   await get("/rota-inexistente", 404);
