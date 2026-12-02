@@ -7,6 +7,7 @@ Plataforma full-stack de análise socioeconômica, habitacional, urbana e energ�
 - **Aplicação publicada:** https://energia-ssa-fullstack.vercel.app
 - **Páginas:** Visão geral (`/`), Comparativo (`/analise`), Mapa (`/mapa`), Análise energética (`/energia`), Metodologia e fontes (`/metodologia`) e Relatório (`/relatorio`).
 - **Fluxo:** IBGE / IPEA / EPE → ETL (Python) → Supabase (PostgreSQL) → Dashboard (Next.js) → Vercel, com deploy automático a cada push na `main`.
+- **Roteiro da demonstração ao vivo:** [`docs/roteiro-demo.md`](docs/roteiro-demo.md).
 
 ## Arquitetura
 
@@ -122,7 +123,10 @@ Status: ✅ concluído · 🔄 em revisão (PR aberto) · ⏳ a fazer.
 | 17 | Backlog do projeto no README | Angelo Ribeiro | PR #5 | ✅ |
 | 18 | Merge de `develop` na `main` e validação do deploy (smoke test 11/11) | Angelo Ribeiro | PR #6 | ✅ |
 | 19 | Slides da apresentação (Etapa 8) | A definir | — | ⏳ |
-| 20 | Roteiro da demonstração ao vivo (Etapa 8) | A definir | — | ⏳ |
+| 20 | Roteiro da demonstração ao vivo (Etapa 8) | Angelo Ribeiro | `docs/roteiro-demo` | ✅ |
+| 21 | Card da EPE na Visão Geral com o último ano do Anuário | Angelo Ribeiro | `fix/home-epe-ultimo-ano` | ✅ |
+| 22 | Bairros-alvo destacados na tabela de ranking da Análise | Angelo Ribeiro | `fix/analise-destaque-alvos` | ✅ |
+| 23 | Limpeza do frontend (dependência sem uso e README padrão) | Angelo Ribeiro | `chore/limpeza-frontend` | ✅ |
 
 ## Equipe
 
