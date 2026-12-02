@@ -10,16 +10,20 @@ import {
   fmtInt,
   fmtNum,
 } from "@/lib/supabase";
+import { resolveBairroParam } from "@/lib/bairros";
+import { BairroSelector } from "@/components/BairroSelector";
 
 export const dynamic = "force-dynamic";
 
-async function getOverviewData() {
-  const [{ data: bairros }, { data: ssaObs }, { data: epeObs }] =
+async function getOverviewData(
+  searchParams: Record<string, string | string[] | undefined>
+) {
+  const [{ data: bairros }, { data: ssaObs }, { data: epeObs }, { data: baixaRendaObs }] =
     await Promise.all([
       supabase
         .from("ievs_bairros")
         .select("*")
-        .in("cd_bairro", [BEIRU_CD, PERNAMBUES_CD]),
+        .order("nm_bairro", { ascending: true }),
       supabase
         .from("observacoes")
         .select("*")
@@ -31,18 +35,27 @@ async function getOverviewData() {
         .in("territorio_codigo", ["29", "1"])
         .eq("indicador_codigo", "epe_pct_uc_baixa_renda")
         .eq("ano", 2024),
+      supabase
+        .from("observacoes")
+        .select("*")
+        .eq("indicador_codigo", "pct_setores_baixa_renda")
+        .eq("ano", 2022),
     ]);
 
-  const beiru = (bairros as IevsBairro[] | null)?.find(
-    (b) => b.cd_bairro === BEIRU_CD
-  );
-  const pernambues = (bairros as IevsBairro[] | null)?.find(
-    (b) => b.cd_bairro === PERNAMBUES_CD
-  );
+  const lista = (bairros as IevsBairro[] | null) ?? [];
+  const codigos = new Set(lista.map((b) => b.cd_bairro));
+  const cdA = resolveBairroParam(searchParams.bairro, codigos, BEIRU_CD);
+  const cdB = resolveBairroParam(searchParams.comparar, codigos, PERNAMBUES_CD);
 
   const ssaMap = new Map<string, number>();
   (ssaObs as Observacao[] | null)?.forEach((o) =>
     ssaMap.set(o.indicador_codigo, o.valor)
+  );
+
+  // % de DPPOs em setores com renda mediana <= 1 SM só existe para os bairros-alvo
+  const baixaRendaMap = new Map<string, number>();
+  (baixaRendaObs as Observacao[] | null)?.forEach((o) =>
+    baixaRendaMap.set(o.territorio_codigo, o.valor)
   );
 
   const baTsee = (epeObs as Observacao[] | null)?.find(
@@ -52,70 +65,122 @@ async function getOverviewData() {
     (o) => o.territorio_codigo === "1"
   )?.valor;
 
-  return { beiru, pernambues, ssaMap, baTsee, brTsee };
+  return {
+    opcoes: lista.map((b) => ({ cd_bairro: b.cd_bairro, nm_bairro: b.nm_bairro })),
+    cdA,
+    cdB,
+    bairroA: lista.find((b) => b.cd_bairro === cdA),
+    bairroB: lista.find((b) => b.cd_bairro === cdB),
+    baixaRendaMap,
+    ssaMap,
+    baTsee,
+    brTsee,
+  };
 }
 
-export default async function HomePage() {
-  const { beiru, pernambues, ssaMap, baTsee, brTsee } = await getOverviewData();
+function pct(val: number | null | undefined) {
+  return val === null || val === undefined ? "—" : `${fmtNum(val, 1)}%`;
+}
+
+function BairroCard({
+  bairro,
+  pctBaixaRenda,
+  labelClass,
+}: {
+  bairro: IevsBairro | undefined;
+  pctBaixaRenda: number | undefined;
+  labelClass: string;
+}) {
+  return (
+    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <p className={`text-xs font-semibold uppercase tracking-wide ${labelClass}`}>
+        {bairro?.nm_bairro ?? "—"}
+      </p>
+      <p className="mt-2 text-2xl font-bold text-slate-900">
+        {fmtNum(bairro?.ievs_base, 3)}
+      </p>
+      <p className="mt-1 text-xs text-slate-600">
+        IEVS Exploratório Base · Posição{" "}
+        <strong>#{fmtInt(bairro?.ievs_rank_salvador)}</strong> entre 170
+        bairros
+      </p>
+      <p className="mt-2 text-xs text-slate-500">
+        {pct(bairro?.pct_sem_arborizacao)} sem arborização ·{" "}
+        {pctBaixaRenda !== undefined
+          ? `${fmtNum(pctBaixaRenda, 1)}% DPPOs em setores ≤ 1 SM`
+          : `renda mediana ${fmtBrl(bairro?.renda_mediana)}`}
+      </p>
+    </div>
+  );
+}
+
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const {
+    opcoes,
+    cdA,
+    cdB,
+    bairroA,
+    bairroB,
+    baixaRendaMap,
+    ssaMap,
+    baTsee,
+    brTsee,
+  } = await getOverviewData(await searchParams);
 
   const metrics = [
     {
       label: "População residente (Censo 2022)",
-      beiru: fmtInt(beiru?.pop_total),
-      pernambues: fmtInt(pernambues?.pop_total),
+      a: fmtInt(bairroA?.pop_total),
+      b: fmtInt(bairroB?.pop_total),
       salvador: fmtInt(ssaMap.get("pop_total")),
     },
     {
       label: "Domicílios particulares ocupados",
-      beiru: fmtInt(beiru?.domicilios),
-      pernambues: fmtInt(pernambues?.domicilios),
+      a: fmtInt(bairroA?.domicilios),
+      b: fmtInt(bairroB?.domicilios),
       salvador: fmtInt(ssaMap.get("domicilios_total")),
     },
     {
       label: "Densidade demográfica (hab/km²)",
-      beiru: fmtNum(beiru?.densidade_demografica, 1),
-      pernambues: fmtNum(pernambues?.densidade_demografica, 1),
+      a: fmtNum(bairroA?.densidade_demografica, 1),
+      b: fmtNum(bairroB?.densidade_demografica, 1),
       salvador: fmtNum(ssaMap.get("densidade_demografica"), 1),
     },
     {
       label: "Renda mediana do responsável",
-      beiru: fmtBrl(beiru?.renda_mediana),
-      pernambues: fmtBrl(pernambues?.renda_mediana),
+      a: fmtBrl(bairroA?.renda_mediana),
+      b: fmtBrl(bairroB?.renda_mediana),
       salvador: fmtBrl(ssaMap.get("renda_mediana_responsavel")),
     },
     {
       label: "Renda média do responsável",
-      beiru: fmtBrl(beiru?.renda_media),
-      pernambues: fmtBrl(pernambues?.renda_media),
+      a: fmtBrl(bairroA?.renda_media),
+      b: fmtBrl(bairroB?.renda_media),
       salvador: fmtBrl(ssaMap.get("renda_media_responsavel")),
     },
     {
       label: "Faces sem arborização (%)",
-      beiru: beiru ? `${fmtNum(beiru.pct_sem_arborizacao, 1)}%` : "—",
-      pernambues: pernambues
-        ? `${fmtNum(pernambues.pct_sem_arborizacao, 1)}%`
-        : "—",
-      salvador: ssaMap.get("pct_sem_arborizacao")
-        ? `${fmtNum(ssaMap.get("pct_sem_arborizacao"), 1)}%`
-        : "—",
+      a: pct(bairroA?.pct_sem_arborizacao),
+      b: pct(bairroB?.pct_sem_arborizacao),
+      salvador: pct(ssaMap.get("pct_sem_arborizacao")),
     },
     {
       label: "Coleta direta de lixo (%)",
-      beiru: beiru ? `${fmtNum(beiru.pct_coleta_lixo_direta, 1)}%` : "—",
-      pernambues: pernambues
-        ? `${fmtNum(pernambues.pct_coleta_lixo_direta, 1)}%`
-        : "—",
-      salvador: ssaMap.get("pct_coleta_lixo_direta")
-        ? `${fmtNum(ssaMap.get("pct_coleta_lixo_direta"), 1)}%`
-        : "—",
+      a: pct(bairroA?.pct_coleta_lixo_direta),
+      b: pct(bairroB?.pct_coleta_lixo_direta),
+      salvador: pct(ssaMap.get("pct_coleta_lixo_direta")),
     },
     {
       label: "IEVS Exploratório Base (0–1)",
-      beiru: beiru
-        ? `${fmtNum(beiru.ievs_base, 3)} (#${fmtInt(beiru.ievs_rank_salvador)}/170)`
+      a: bairroA
+        ? `${fmtNum(bairroA.ievs_base, 3)} (#${fmtInt(bairroA.ievs_rank_salvador)}/170)`
         : "—",
-      pernambues: pernambues
-        ? `${fmtNum(pernambues.ievs_base, 3)} (#${fmtInt(pernambues.ievs_rank_salvador)}/170)`
+      b: bairroB
+        ? `${fmtNum(bairroB.ievs_base, 3)} (#${fmtInt(bairroB.ievs_rank_salvador)}/170)`
         : "—",
       salvador: "Benchmark (Min-Max)",
     },
@@ -163,41 +228,35 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Seleção de bairros */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 className="text-sm font-bold text-slate-900">
+          Selecione os bairros para comparar
+        </h2>
+        <p className="mb-4 text-xs text-slate-500">
+          Por padrão são exibidos os bairros-alvo do estudo. Escolha qualquer
+          um dos 170 bairros de Salvador para comparar com a média municipal.
+        </p>
+        <BairroSelector
+          bairros={opcoes}
+          destaques={[BEIRU_CD, PERNAMBUES_CD]}
+          bairroA={cdA}
+          bairroB={cdB}
+        />
+      </section>
+
       {/* Highlight Cards */}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-wide text-indigo-700">
-            Beiru / Tancredo Neves
-          </p>
-          <p className="mt-2 text-2xl font-bold text-slate-900">
-            {fmtNum(beiru?.ievs_base, 3)}
-          </p>
-          <p className="mt-1 text-xs text-slate-600">
-            IEVS Exploratório Base · Posição{" "}
-            <strong>#{fmtInt(beiru?.ievs_rank_salvador)}</strong> entre 170
-            bairros
-          </p>
-          <p className="mt-2 text-xs text-slate-500">
-            74,4% sem arborização · 87,3% DPPOs em setores ≤ 1 SM
-          </p>
-        </div>
-
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-wide text-orange-700">
-            Pernambués
-          </p>
-          <p className="mt-2 text-2xl font-bold text-slate-900">
-            {fmtNum(pernambues?.ievs_base, 3)}
-          </p>
-          <p className="mt-1 text-xs text-slate-600">
-            IEVS Exploratório Base · Posição{" "}
-            <strong>#{fmtInt(pernambues?.ievs_rank_salvador)}</strong> entre 170
-            bairros
-          </p>
-          <p className="mt-2 text-xs text-slate-500">
-            65,1% sem arborização · 63,4% DPPOs em setores ≤ 1 SM
-          </p>
-        </div>
+        <BairroCard
+          bairro={bairroA}
+          pctBaixaRenda={baixaRendaMap.get(cdA)}
+          labelClass="text-indigo-700"
+        />
+        <BairroCard
+          bairro={bairroB}
+          pctBaixaRenda={baixaRendaMap.get(cdB)}
+          labelClass="text-orange-700"
+        />
 
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">
@@ -238,8 +297,8 @@ export default async function HomePage() {
             Quadro Comparativo Sintético (Censo 2022)
           </h2>
           <p className="text-xs text-slate-500">
-            Comparação direta entre os territórios-alvo e o agregado municipal
-            de Salvador.
+            Comparação direta entre os bairros selecionados e o agregado
+            municipal de Salvador.
           </p>
         </div>
         <div className="overflow-x-auto">
@@ -247,8 +306,8 @@ export default async function HomePage() {
             <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">
               <tr>
                 <th className="px-6 py-3">Indicador</th>
-                <th className="px-6 py-3">Beiru / Tancredo Neves</th>
-                <th className="px-6 py-3">Pernambués</th>
+                <th className="px-6 py-3">{bairroA?.nm_bairro ?? "—"}</th>
+                <th className="px-6 py-3">{bairroB?.nm_bairro ?? "—"}</th>
                 <th className="px-6 py-3">Salvador (Total/Média)</th>
               </tr>
             </thead>
@@ -259,10 +318,10 @@ export default async function HomePage() {
                     {m.label}
                   </td>
                   <td className="px-6 py-3 font-mono text-indigo-800">
-                    {m.beiru}
+                    {m.a}
                   </td>
                   <td className="px-6 py-3 font-mono text-orange-800">
-                    {m.pernambues}
+                    {m.b}
                   </td>
                   <td className="px-6 py-3 font-mono text-slate-600">
                     {m.salvador}
