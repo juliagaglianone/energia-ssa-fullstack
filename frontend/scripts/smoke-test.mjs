@@ -61,7 +61,18 @@ const PAGES = [
     ],
   },
   { path: "/relatorio", expect: ["Perfil demográfico", "Priorização de intervenções"] },
-  { path: "/metodologia", expect: ["Catálogo de Fontes Oficiais", "Atlas da Vulnerabilidade Social"] },
+  {
+    path: "/metodologia",
+    expect: [
+      "Catálogo de Fontes Oficiais",
+      "Atlas da Vulnerabilidade Social",
+      // Tela 5: datas, arquivos, unidade e período de cada indicador
+      "Acesso em: ",
+      "Arquivos utilizados",
+      "relatorio_qualidade_etl.md",
+      "Fonte · Período",
+    ],
+  },
 ];
 
 // Conta códigos únicos: bairros insulares (ex.: Ilha dos Frades) têm mais de um polígono.
