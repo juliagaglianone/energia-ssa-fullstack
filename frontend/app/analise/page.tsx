@@ -117,7 +117,33 @@ export default async function AnalisePage() {
     },
   ];
 
-  const ranked = list.filter((b) => b.ievs_rank_salvador !== null).slice(0, 30);
+  const comRanking = list.filter((b) => b.ievs_rank_salvador !== null);
+  const ranked = comRanking.slice(0, 30);
+  // Bairros-alvo fora do Top 30 entram ao final da tabela, para comparação
+  const alvosForaDoTop = comRanking
+    .slice(30)
+    .filter((b) => b.cd_bairro === BEIRU_CD || b.cd_bairro === PERNAMBUES_CD);
+
+  const renderRow = (b: IevsBairro) => {
+    const isTarget = b.cd_bairro === BEIRU_CD || b.cd_bairro === PERNAMBUES_CD;
+    return (
+      <tr
+        key={b.cd_bairro}
+        className={isTarget ? "bg-indigo-50/70 font-semibold" : "hover:bg-slate-50"}
+      >
+        <td className="px-4 py-2.5 font-mono">#{fmtInt(b.ievs_rank_salvador)}</td>
+        <td className="px-4 py-2.5 text-slate-900">{b.nm_bairro}</td>
+        <td className="px-4 py-2.5 font-mono">{fmtInt(b.pop_total)}</td>
+        <td className="px-4 py-2.5 font-mono">{fmtBrl(b.renda_mediana)}</td>
+        <td className="px-4 py-2.5 font-mono">
+          {fmtNum(b.pct_sem_arborizacao, 1)}%
+        </td>
+        <td className="px-4 py-2.5 font-mono text-indigo-700">
+          {fmtNum(b.ievs_base, 3)}
+        </td>
+      </tr>
+    );
+  };
 
   return (
     <div className="space-y-8">
@@ -141,8 +167,8 @@ export default async function AnalisePage() {
           </h2>
           <p className="text-xs text-slate-500">
             Beiru / Tancredo Neves (#{fmtInt(beiru?.ievs_rank_salvador)}) e
-            Pernambués (#{fmtInt(pernambues?.ievs_rank_salvador)}) destacados
-            para contexto relativo.
+            Pernambués (#{fmtInt(pernambues?.ievs_rank_salvador)}) aparecem
+            destacados na tabela para contexto relativo.
           </p>
         </div>
         <div className="overflow-x-auto">
@@ -158,39 +184,20 @@ export default async function AnalisePage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 bg-white">
-              {ranked.map((b) => {
-                const isTarget =
-                  b.cd_bairro === BEIRU_CD || b.cd_bairro === PERNAMBUES_CD;
-                return (
-                  <tr
-                    key={b.cd_bairro}
-                    className={
-                      isTarget
-                        ? "bg-indigo-50/70 font-semibold"
-                        : "hover:bg-slate-50"
-                    }
-                  >
-                    <td className="px-4 py-2.5 font-mono">
-                      #{fmtInt(b.ievs_rank_salvador)}
-                    </td>
-                    <td className="px-4 py-2.5 text-slate-900">
-                      {b.nm_bairro}
-                    </td>
-                    <td className="px-4 py-2.5 font-mono">
-                      {fmtInt(b.pop_total)}
-                    </td>
-                    <td className="px-4 py-2.5 font-mono">
-                      {fmtBrl(b.renda_mediana)}
-                    </td>
-                    <td className="px-4 py-2.5 font-mono">
-                      {fmtNum(b.pct_sem_arborizacao, 1)}%
-                    </td>
-                    <td className="px-4 py-2.5 font-mono text-indigo-700">
-                      {fmtNum(b.ievs_base, 3)}
+              {ranked.map(renderRow)}
+              {alvosForaDoTop.length > 0 && (
+                <>
+                  <tr>
+                    <td
+                      colSpan={6}
+                      className="bg-slate-50 px-4 py-1.5 text-center text-xs text-slate-500"
+                    >
+                      ⋯ bairros-alvo fora do Top 30 ⋯
                     </td>
                   </tr>
-                );
-              })}
+                  {alvosForaDoTop.map(renderRow)}
+                </>
+              )}
             </tbody>
           </table>
         </div>
