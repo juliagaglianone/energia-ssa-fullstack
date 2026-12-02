@@ -19,7 +19,7 @@ Plataforma full-stack de análise socioeconômica, habitacional, urbana e energ�
 
 ## Como executar localmente
 
-Pré-requisitos: Node.js 20+ e Python 3.11+.
+Pré-requisitos: Node.js 22.18+ (os testes usam a execução nativa de TypeScript do Node) e Python 3.11+.
 
 ```bash
 # Frontend
@@ -46,6 +46,38 @@ python run_etl.py        # gera os CSVs e GeoJSONs em etl/data/processed
 ```
 
 O esquema do banco está em `supabase/migrations/`. A carga usa os CSVs de `etl/data/processed/`.
+
+## Testes
+
+```bash
+cd frontend
+npm test              # testes unitários (node:test): formatadores e seletor de bairro
+npm run typecheck     # checagem de tipos do TypeScript
+npm run test:smoke    # smoke test em http://localhost:3000 (com npm run dev rodando)
+npm run test:smoke -- https://energia-ssa-fullstack.vercel.app   # smoke test no deploy
+```
+
+O smoke test (`frontend/scripts/smoke-test.mjs`) acessa cada página e os GeoJSONs e confere o status HTTP e um conteúdo esperado. Os textos que vêm do banco (nomes de bairros, títulos do relatório, fontes) confirmam também a conexão com o Supabase.
+
+### Checklist de testes manuais
+
+Conferir no navegador antes de cada merge na `main`, em tela de computador e de celular:
+
+| # | Página | Passo | Resultado esperado |
+|---|---|---|---|
+| 1 | Visão Geral | Abrir `/` | Cards e quadro comparativo de Beiru / Tancredo Neves e Pernambués com números (nenhum "—") |
+| 2 | Visão Geral | Trocar o "Bairro principal" para Barra | URL passa a ter `?bairro=2927408015`; card, cabeçalho e valores mudam para Barra |
+| 3 | Visão Geral | Abrir a URL copiada em outra aba | A mesma comparação aparece |
+| 4 | Visão Geral | Usar o botão voltar do navegador | Seletores e valores voltam à seleção anterior |
+| 5 | Mapa | Abrir `/mapa` e trocar o indicador | As cores do mapa mudam |
+| 6 | Mapa | Passar o cursor sobre um bairro | O painel "Inspeção Territorial" mostra os dados do bairro |
+| 7 | Mapa | Clicar em Pernambués | O mapa alterna para os 172 setores censitários |
+| 8 | Análise | Abrir `/analise` | Gráfico de barras, radar e tabela Top 30 renderizados |
+| 9 | Energia | Abrir `/energia` | Séries EPE 2011–2025 e IVS do IPEA, com o aviso de escala visível |
+| 10 | Relatório | Abrir `/relatorio` | 8 questões e tabela de sensibilidade com 8 linhas |
+| 11 | Metodologia | Abrir `/metodologia` | 6 fontes com link e dicionário com 37 indicadores |
+| 12 | Navegação | Abrir o menu em tela estreita (até 768 px) | O botão "Menu" abre e fecha a navegação |
+| 13 | Erro | Abrir `/rota-inexistente` | Página 404 |
 
 ## Decisões de stack
 

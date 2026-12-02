@@ -6,7 +6,7 @@ import {
   NavigationControl,
   type ExpressionSpecification,
 } from "maplibre-gl";
-import { fmtBrl, fmtInt, fmtNum } from "@/lib/supabase";
+import { fmtBrl, fmtInt, fmtNum } from "@/lib/format";
 
 type LayerMode = "bairros" | "setores";
 
