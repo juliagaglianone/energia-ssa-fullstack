@@ -11,6 +11,7 @@ import {
   fmtNum,
 } from "@/lib/supabase";
 import { resolveBairroParam } from "@/lib/bairros";
+import { fonteRotulo } from "@/lib/fontes";
 import { BairroSelector } from "@/components/BairroSelector";
 
 export const dynamic = "force-dynamic";
@@ -48,9 +49,12 @@ async function getOverviewData(
   const cdB = resolveBairroParam(searchParams.comparar, codigos, PERNAMBUES_CD);
 
   const ssaMap = new Map<string, number>();
-  (ssaObs as Observacao[] | null)?.forEach((o) =>
-    ssaMap.set(o.indicador_codigo, o.valor)
-  );
+  // Fonte e ano de cada indicador, exibidos no quadro comparativo
+  const origemMap = new Map<string, { fonte: string; ano: number }>();
+  (ssaObs as Observacao[] | null)?.forEach((o) => {
+    ssaMap.set(o.indicador_codigo, o.valor);
+    origemMap.set(o.indicador_codigo, { fonte: o.fonte_codigo, ano: o.ano });
+  });
 
   // % de DPPOs em setores com renda mediana <= 1 SM só existe para os bairros-alvo
   const baixaRendaMap = new Map<string, number>();
@@ -74,6 +78,7 @@ async function getOverviewData(
     bairroB: lista.find((b) => b.cd_bairro === cdB),
     baixaRendaMap,
     ssaMap,
+    origemMap,
     baTsee: baTseeObs?.valor,
     brTsee,
     epeAno: baTseeObs?.ano,
@@ -112,6 +117,9 @@ function BairroCard({
           ? `${fmtNum(pctBaixaRenda, 1)}% DPPOs em setores ≤ 1 SM`
           : `renda mediana ${fmtBrl(bairro?.renda_mediana)}`}
       </p>
+      <p className="mt-2 text-[11px] text-slate-400">
+        Fonte: IBGE, Censo 2022 · índice exploratório (não oficial)
+      </p>
     </div>
   );
 }
@@ -129,6 +137,7 @@ export default async function HomePage({
     bairroB,
     baixaRendaMap,
     ssaMap,
+    origemMap,
     baTsee,
     brTsee,
     epeAno,
@@ -136,48 +145,70 @@ export default async function HomePage({
 
   const metrics = [
     {
-      label: "População residente (Censo 2022)",
+      codigo: "pop_total",
+      label: "População residente",
       a: fmtInt(bairroA?.pop_total),
       b: fmtInt(bairroB?.pop_total),
       salvador: fmtInt(ssaMap.get("pop_total")),
     },
     {
+      codigo: "domicilios_total",
       label: "Domicílios particulares ocupados",
       a: fmtInt(bairroA?.domicilios),
       b: fmtInt(bairroB?.domicilios),
       salvador: fmtInt(ssaMap.get("domicilios_total")),
     },
     {
+      codigo: "densidade_demografica",
       label: "Densidade demográfica (hab/km²)",
       a: fmtNum(bairroA?.densidade_demografica, 1),
       b: fmtNum(bairroB?.densidade_demografica, 1),
       salvador: fmtNum(ssaMap.get("densidade_demografica"), 1),
     },
     {
+      codigo: "renda_mediana_responsavel",
       label: "Renda mediana do responsável",
       a: fmtBrl(bairroA?.renda_mediana),
       b: fmtBrl(bairroB?.renda_mediana),
       salvador: fmtBrl(ssaMap.get("renda_mediana_responsavel")),
     },
     {
+      codigo: "renda_media_responsavel",
       label: "Renda média do responsável",
       a: fmtBrl(bairroA?.renda_media),
       b: fmtBrl(bairroB?.renda_media),
       salvador: fmtBrl(ssaMap.get("renda_media_responsavel")),
     },
     {
-      label: "Faces sem arborização (%)",
-      a: pct(bairroA?.pct_sem_arborizacao),
-      b: pct(bairroB?.pct_sem_arborizacao),
-      salvador: pct(ssaMap.get("pct_sem_arborizacao")),
+      codigo: "pct_esgoto_adequado",
+      label: "Esgotamento sanitário adequado (%)",
+      a: pct(bairroA?.pct_esgoto_adequado),
+      b: pct(bairroB?.pct_esgoto_adequado),
+      salvador: pct(ssaMap.get("pct_esgoto_adequado")),
     },
     {
+      codigo: "pct_coleta_lixo_direta",
       label: "Coleta direta de lixo (%)",
       a: pct(bairroA?.pct_coleta_lixo_direta),
       b: pct(bairroB?.pct_coleta_lixo_direta),
       salvador: pct(ssaMap.get("pct_coleta_lixo_direta")),
     },
     {
+      codigo: "pct_iluminacao_publica",
+      label: "Iluminação pública no entorno (%)",
+      a: pct(bairroA?.pct_iluminacao_publica),
+      b: pct(bairroB?.pct_iluminacao_publica),
+      salvador: pct(ssaMap.get("pct_iluminacao_publica")),
+    },
+    {
+      codigo: "pct_sem_arborizacao",
+      label: "Entorno sem arborização (%)",
+      a: pct(bairroA?.pct_sem_arborizacao),
+      b: pct(bairroB?.pct_sem_arborizacao),
+      salvador: pct(ssaMap.get("pct_sem_arborizacao")),
+    },
+    {
+      codigo: "ievs_base",
       label: "IEVS Exploratório Base (0–1)",
       a: bairroA
         ? `${fmtNum(bairroA.ievs_base, 3)} (#${fmtInt(bairroA.ievs_rank_salvador)}/170)`
@@ -187,7 +218,15 @@ export default async function HomePage({
         : "—",
       salvador: "Benchmark (Min-Max)",
     },
-  ];
+  ].map((m) => {
+    // O IEVS não tem observação municipal: é derivado das variáveis do Censo 2022
+    const origem = origemMap.get(m.codigo);
+    return {
+      ...m,
+      fonte: origem ? fonteRotulo(origem.fonte) : "IEVS exploratório (derivado do Censo)",
+      ano: origem?.ano ?? 2022,
+    };
+  });
 
   return (
     <div className="space-y-8">
@@ -300,7 +339,8 @@ export default async function HomePage({
           </h2>
           <p className="text-xs text-slate-500">
             Comparação direta entre os bairros selecionados e o agregado
-            municipal de Salvador.
+            municipal de Salvador, com a fonte e o ano de referência de cada
+            indicador.
           </p>
         </div>
         <div className="overflow-x-auto">
@@ -311,6 +351,8 @@ export default async function HomePage({
                 <th className="px-6 py-3">{bairroA?.nm_bairro ?? "—"}</th>
                 <th className="px-6 py-3">{bairroB?.nm_bairro ?? "—"}</th>
                 <th className="px-6 py-3">Salvador (Total/Média)</th>
+                <th className="px-6 py-3">Fonte</th>
+                <th className="px-6 py-3">Ano</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 bg-white">
@@ -327,6 +369,12 @@ export default async function HomePage({
                   </td>
                   <td className="px-6 py-3 font-mono text-slate-600">
                     {m.salvador}
+                  </td>
+                  <td className="whitespace-nowrap px-6 py-3 text-xs text-slate-500">
+                    {m.fonte}
+                  </td>
+                  <td className="px-6 py-3 font-mono text-xs text-slate-500">
+                    {m.ano}
                   </td>
                 </tr>
               ))}
