@@ -7,7 +7,8 @@ Demonstração ao vivo do Observatório de Vulnerabilidade Socioenergética de S
 
 ## Antes de apresentar
 
-- [ ] Rodar o smoke test em produção: `cd frontend && npm run test:smoke -- https://energia-ssa-fullstack.vercel.app`
+- [ ] Rodar o smoke test em produção: `cd frontend && npm run test:smoke -- https://energia-ssa-fullstack.vercel.app` (12 verificações).
+- [ ] Abrir `/mapa` e conferir que os bairros aparecem coloridos, não só o mapa base.
 - [ ] Deixar abertas, nesta ordem: a aplicação na Visão Geral, o repositório no GitHub e o SQL Editor do Supabase com `supabase/queries.sql` colado.
 - [ ] Zoom do navegador em 110–125% para a turma enxergar números e legendas.
 - [ ] Plano B: se a internet cair, apresentar a gravação de tela ou os prints da demo. A aplicação depende do Supabase, então rodar localmente não resolve falta de internet.

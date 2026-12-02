@@ -31,6 +31,8 @@ npm run dev                  # http://localhost:3000
 npm run build                # valida o build de produção
 ```
 
+O `npm run dev` e o `npm run build` copiam antes o worker do MapLibre para `frontend/public/` (`scripts/copy-maplibre-worker.mjs`). Sem esse arquivo o mapa mostra só o fundo, sem os bairros. A cópia é gerada a cada execução e fica fora do Git.
+
 Variáveis de ambiente do frontend (apenas chaves públicas; nunca usar a `service_role` no frontend):
 
 | Variável | Descrição |
@@ -52,13 +54,13 @@ O esquema do banco está em `supabase/migrations/`. A carga usa os CSVs de `etl/
 
 ```bash
 cd frontend
-npm test              # testes unitários (node:test): formatadores e seletor de bairro
+npm test              # testes unitários (node:test): formatadores, seletor de bairro e diferenças entre territórios
 npm run typecheck     # checagem de tipos do TypeScript
 npm run test:smoke    # smoke test em http://localhost:3000 (com npm run dev rodando)
 npm run test:smoke -- https://energia-ssa-fullstack.vercel.app   # smoke test no deploy
 ```
 
-O smoke test (`frontend/scripts/smoke-test.mjs`) acessa cada página e os GeoJSONs e confere o status HTTP e um conteúdo esperado. Os textos que vêm do banco (nomes de bairros, títulos do relatório, fontes) confirmam também a conexão com o Supabase.
+O smoke test (`frontend/scripts/smoke-test.mjs`) faz 12 verificações: acessa cada página, os GeoJSONs e o worker do mapa e confere o status HTTP e um conteúdo esperado, incluindo os requisitos de cada tela (fonte e ano, diferenças, consumidores, datas e arquivos, conclusões). Os textos que vêm do banco (nomes de bairros, títulos do relatório, fontes) confirmam também a conexão com o Supabase.
 
 ### Checklist de testes manuais
 
@@ -70,7 +72,7 @@ Conferir no navegador antes de cada merge na `main`, em tela de computador e de 
 | 2 | Visão Geral | Trocar o "Bairro principal" para Barra | URL passa a ter `?bairro=2927408015`; card, cabeçalho e valores mudam para Barra |
 | 3 | Visão Geral | Abrir a URL copiada em outra aba | A mesma comparação aparece |
 | 4 | Visão Geral | Usar o botão voltar do navegador | Seletores e valores voltam à seleção anterior |
-| 5 | Mapa | Abrir `/mapa` e trocar o indicador | As cores do mapa mudam e a legenda mostra os limites da escala (do menor para o maior valor) |
+| 5 | Mapa | Abrir `/mapa` e trocar o indicador | Os 170 bairros aparecem coloridos (não só o mapa base), as cores mudam e a legenda mostra os limites da escala (do menor para o maior valor) |
 | 6 | Mapa | Passar o cursor sobre um bairro | O painel "Inspeção Territorial" mostra os dados do bairro |
 | 7 | Mapa | Clicar em Pernambués | O mapa alterna para os 172 setores censitários |
 | 8 | Análise | Abrir `/analise` | Gráfico de barras, radar, tabela de diferenças (p.p. e %) e tabela Top 30 com os bairros-alvo ao final |
