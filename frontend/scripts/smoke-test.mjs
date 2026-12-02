@@ -48,7 +48,18 @@ const PAGES = [
       "p.p.",
     ],
   },
-  { path: "/energia", expect: ["Séries Históricas", "Bahia · Baixa Renda"] },
+  {
+    path: "/energia",
+    expect: [
+      "Séries Históricas",
+      "Bahia · Baixa Renda",
+      // Tela 4: consumidores da Bahia e separação estadual x local
+      "Bahia · Consumidores Residenciais",
+      "Consumidores Residenciais por Faixa de Consumo",
+      "Acesso à energia elétrica nos bairros-alvo",
+      "Arenoso / Beiru-Tancredo Neves / Engomadeira",
+    ],
+  },
   { path: "/relatorio", expect: ["Perfil demográfico", "Priorização de intervenções"] },
   { path: "/metodologia", expect: ["Catálogo de Fontes Oficiais", "Atlas da Vulnerabilidade Social"] },
 ];
