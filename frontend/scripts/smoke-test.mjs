@@ -17,7 +17,13 @@ const PITUBA = "2927408122";
 const PAGES = [
   {
     path: "/",
-    expect: ["Quadro Comparativo Sintético", "38.329", /<th[^>]*>Pernambués<\/th>/],
+    expect: [
+      "Quadro Comparativo Sintético",
+      "38.329",
+      /<th[^>]*>Pernambués<\/th>/,
+      // Card da EPE usa o último ano do Anuário, igual à página /energia
+      /Contexto Estadual \(EPE (<!-- -->)?2025/,
+    ],
   },
   {
     path: `/?bairro=${BARRA}&comparar=${PITUBA}`,
@@ -29,7 +35,10 @@ const PAGES = [
   },
   { path: "/?bairro=codigo-invalido", expect: [/<th[^>]*>Beiru \/ Tancredo Neves<\/th>/] },
   { path: "/mapa", expect: ["Mapa Interativo"] },
-  { path: "/analise", expect: ["Top 30 Bairros", "Ilha de Maré"] },
+  {
+    path: "/analise",
+    expect: ["Top 30 Bairros", "Ilha de Maré", "bairros-alvo fora do Top 30"],
+  },
   { path: "/energia", expect: ["Séries Históricas", "Bahia · Baixa Renda"] },
   { path: "/relatorio", expect: ["Perfil demográfico", "Priorização de intervenções"] },
   { path: "/metodologia", expect: ["Catálogo de Fontes Oficiais", "Atlas da Vulnerabilidade Social"] },

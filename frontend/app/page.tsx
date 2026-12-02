@@ -34,7 +34,7 @@ async function getOverviewData(
         .select("*")
         .in("territorio_codigo", ["29", "1"])
         .eq("indicador_codigo", "epe_pct_uc_baixa_renda")
-        .eq("ano", 2024),
+        .order("ano", { ascending: false }),
       supabase
         .from("observacoes")
         .select("*")
@@ -58,11 +58,12 @@ async function getOverviewData(
     baixaRendaMap.set(o.territorio_codigo, o.valor)
   );
 
-  const baTsee = (epeObs as Observacao[] | null)?.find(
+  // Série ordenada do ano mais recente para o mais antigo: o primeiro de cada UF é o último ano
+  const baTseeObs = (epeObs as Observacao[] | null)?.find(
     (o) => o.territorio_codigo === "29"
-  )?.valor;
+  );
   const brTsee = (epeObs as Observacao[] | null)?.find(
-    (o) => o.territorio_codigo === "1"
+    (o) => o.territorio_codigo === "1" && o.ano === baTseeObs?.ano
   )?.valor;
 
   return {
@@ -73,8 +74,9 @@ async function getOverviewData(
     bairroB: lista.find((b) => b.cd_bairro === cdB),
     baixaRendaMap,
     ssaMap,
-    baTsee,
+    baTsee: baTseeObs?.valor,
     brTsee,
+    epeAno: baTseeObs?.ano,
   };
 }
 
@@ -129,6 +131,7 @@ export default async function HomePage({
     ssaMap,
     baTsee,
     brTsee,
+    epeAno,
   } = await getOverviewData(await searchParams);
 
   const metrics = [
@@ -260,14 +263,13 @@ export default async function HomePage({
 
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">
-            Contexto Estadual (EPE 2024)
+            Contexto Estadual (EPE {epeAno ?? "—"})
           </p>
           <p className="mt-2 text-2xl font-bold text-slate-900">
-            {baTsee ? `${fmtNum(baTsee, 1)}%` : "32,8%"}
+            {pct(baTsee)}
           </p>
           <p className="mt-1 text-xs text-slate-600">
-            UCs residenciais da Bahia na Tarifa Social (vs{" "}
-            {brTsee ? `${fmtNum(brTsee, 1)}%` : "21,9%"} Brasil)
+            UCs residenciais da Bahia na Tarifa Social (vs {pct(brTsee)} Brasil)
           </p>
           <p className="mt-2 text-xs text-amber-700">
             Escala estadual (UF) — não atribuir a bairros.
