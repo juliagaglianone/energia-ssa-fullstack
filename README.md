@@ -45,7 +45,7 @@ python download_raw.py   # baixa as fontes oficiais
 python run_etl.py        # gera os CSVs e GeoJSONs em etl/data/processed
 ```
 
-O esquema do banco está em `supabase/migrations/`. A carga usa os CSVs de `etl/data/processed/`.
+O esquema do banco está em `supabase/migrations/`. A carga usa os CSVs de `etl/data/processed/`. Consultas SQL de exemplo, com filtros por bairro, ano, fonte e dimensão, estão em `supabase/queries.sql`.
 
 ## Testes
 
@@ -96,6 +96,33 @@ O roteiro sugere React + Vite e Leaflet. O projeto usa Next.js (React) e MapLibr
 - `develop`: integração das funcionalidades.
 - `feature/*`: uma branch por tarefa, integrada à `develop` por Pull Request.
 - Mensagens de commit seguem o padrão Conventional Commits (`feat:`, `fix:`, `docs:`).
+
+## Backlog
+
+Status: ✅ concluído · 🔄 em revisão (PR aberto) · ⏳ a fazer.
+
+| # | Item | Responsável | Branch / commit | Status |
+|---|---|---|---|---|
+| 1 | Download idempotente das fontes oficiais (IBGE, IPEA, EPE) | Júlia Gaglianone | `119ec95` | ✅ |
+| 2 | Parser de GeoPackage para GeoJSON sem geopandas | Suianne Martins | `1d3cf53` | ✅ |
+| 3 | Pipeline ETL completo e cálculo do IEVS | Suianne Martins | `9af4340` | ✅ |
+| 4 | Schema do Supabase (9 tabelas, RLS somente leitura) | Suianne Martins | `4bae26e` | ✅ |
+| 5 | Mapeamento das colunas para carga no Supabase | Felipe Nogueira | `b92a272` | ✅ |
+| 6 | Scaffold Next.js + TypeScript + Tailwind | Júlia Gaglianone | `88cbfad` | ✅ |
+| 7 | Layout, navegação, aviso metodológico e visão geral | Davi Santana | `da465db` | ✅ |
+| 8 | Cliente Supabase tipado e formatadores | Felipe Nogueira | `4e2e381` | ✅ |
+| 9 | Gráficos comparativos, ranking e séries EPE/IPEA | Angelo Ribeiro | `1d22c1b` | ✅ |
+| 10 | Mapa coroplético de bairros e setores | Davi Santana | `4b21cab` | ✅ |
+| 11 | Relatório das 8 questões e página de metodologia | Angelo Ribeiro | `4661d81` | ✅ |
+| 12 | Troca do mapa base (CARTO → Esri World Light Gray) | Júlia Gaglianone | `65a29b9` | ✅ |
+| 13 | README: deploy, execução local e variáveis de ambiente | Júlia Gaglianone | `feature/readme-e-docs` | 🔄 |
+| 14 | Seletor de bairro na Visão Geral (Tela 1) | Angelo Ribeiro | `feature/seletor-bairro` | 🔄 |
+| 15 | Consultas SQL de exemplo (`supabase/queries.sql`) | Angelo Ribeiro | `feature/consultas-sql` | 🔄 |
+| 16 | Testes unitários, smoke test e checklist manual | Angelo Ribeiro | `feature/testes` | 🔄 |
+| 17 | Backlog do projeto no README | Angelo Ribeiro | `feature/backlog` | 🔄 |
+| 18 | Merge de `develop` na `main` e validação do deploy | A definir | `develop` → `main` | ⏳ |
+| 19 | Slides da apresentação (Etapa 8) | A definir | — | ⏳ |
+| 20 | Roteiro da demonstração ao vivo (Etapa 8) | A definir | — | ⏳ |
 
 ## Equipe
 
