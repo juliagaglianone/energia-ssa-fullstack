@@ -23,6 +23,8 @@ const PAGES = [
       /<th[^>]*>Pernambués<\/th>/,
       // Card da EPE usa o último ano do Anuário, igual à página /energia
       /Contexto Estadual \(EPE (<!-- -->)?2025/,
+      // Tela 1: fonte e ano visíveis em cada indicador
+      "IBGE · Censo (Entorno)",
     ],
   },
   {
