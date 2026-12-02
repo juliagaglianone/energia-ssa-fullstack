@@ -135,6 +135,15 @@ for (const geo of GEOJSON) {
   });
 }
 
+// Sem o worker o mapa carrega só o fundo, sem os polígonos dos bairros
+await check("GET /maplibre-gl-worker.mjs (worker do mapa)", async () => {
+  const res = await get("/maplibre-gl-worker.mjs");
+  const tipo = res.headers.get("content-type") ?? "";
+  if (!tipo.includes("javascript")) {
+    throw new Error(`content-type "${tipo}" (esperado JavaScript)`);
+  }
+});
+
 await check("GET /rota-inexistente retorna 404", async () => {
   await get("/rota-inexistente", 404);
 });

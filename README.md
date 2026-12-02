@@ -157,6 +157,7 @@ Status: ✅ concluído · 🔄 em revisão (PR aberto) · ⏳ a fazer.
 | 28 | Tela 5: datas de acesso, arquivos e período dos indicadores | Angelo Ribeiro | `feat/metodologia-rastreabilidade` | ✅ |
 | 29 | Relatório: conclusões e limitações | Angelo Ribeiro | `feat/relatorio-conclusoes` | ✅ |
 | 30 | README: atendimento a cada requisito do enunciado | Angelo Ribeiro | `docs/requisitos` | ✅ |
+| 31 | Mapa sem polígonos em produção (worker do MapLibre não encontrado) | Angelo Ribeiro | `fix/mapa-worker` | ✅ |
 
 ## Equipe
 
