@@ -76,6 +76,12 @@ const METRICS: MetricOption[] = [
 // Sequential purple-orange palette (colorblind-friendly)
 const PALETTE = ["#fef0d9", "#fdcc8a", "#fc8d59", "#d7301f", "#7f0000"];
 
+function fmtLegenda(m: MetricOption, v: number): string {
+  if (m.unit === "R$") return `R$ ${fmtInt(v)}`;
+  if (m.unit === "%") return `${fmtInt(v)}%`;
+  return fmtNum(v, 2);
+}
+
 export function MapExplorer() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
@@ -344,9 +350,10 @@ export function MapExplorer() {
           <div ref={containerRef} className="h-full w-full" />
           <div className="absolute bottom-3 left-3 rounded-lg border border-slate-200 bg-white/95 px-3 py-2 text-[11px] shadow">
             <p className="font-semibold text-slate-800">{activeMetric.label}</p>
+            {/* Cores na mesma ordem da escala do mapa: do menor (esquerda) ao maior valor */}
             <div className="mt-1 flex items-center gap-1.5">
-              <span className="text-slate-500">
-                {activeMetric.invert ? "Maior" : "Menor"}
+              <span className="font-mono text-slate-500">
+                ≤ {fmtLegenda(activeMetric, activeMetric.min)}
               </span>
               {(activeMetric.invert ? [...PALETTE].reverse() : PALETTE).map(
                 (c) => (
@@ -357,10 +364,16 @@ export function MapExplorer() {
                   />
                 )
               )}
-              <span className="text-slate-500">
-                {activeMetric.invert ? "Menor" : "Maior"}
+              <span className="font-mono text-slate-500">
+                ≥ {fmtLegenda(activeMetric, activeMetric.max)}
               </span>
             </div>
+            <p className="mt-1 text-slate-500">
+              Tons escuros = maior vulnerabilidade relativa · cinza = sem dado
+            </p>
+            <p className="text-slate-400">
+              Fonte: IBGE, Censo 2022 (malha e agregados por bairro/setor)
+            </p>
           </div>
         </div>
 
