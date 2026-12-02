@@ -60,7 +60,18 @@ const PAGES = [
       "Arenoso / Beiru-Tancredo Neves / Engomadeira",
     ],
   },
-  { path: "/relatorio", expect: ["Perfil demográfico", "Priorização de intervenções"] },
+  {
+    path: "/relatorio",
+    expect: [
+      "Perfil demográfico",
+      "Priorização de intervenções",
+      // Relatório comparativo com conclusões e limitações
+      "Conclusões",
+      "Limitações",
+      // Posições de Beiru / TN nos 4 cenários, calculadas da tabela de sensibilidade
+      /posições(<!-- -->|\s)*44–51/,
+    ],
+  },
   {
     path: "/metodologia",
     expect: [
