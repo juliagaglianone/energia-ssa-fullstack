@@ -17,7 +17,13 @@ const PITUBA = "2927408122";
 const PAGES = [
   {
     path: "/",
-    expect: ["Quadro Comparativo Sintético", "38.329", /<th[^>]*>Pernambués<\/th>/],
+    expect: [
+      "Quadro Comparativo Sintético",
+      "38.329",
+      /<th[^>]*>Pernambués<\/th>/,
+      // Card da EPE usa o último ano do Anuário, igual à página /energia
+      /Contexto Estadual \(EPE (<!-- -->)?2025/,
+    ],
   },
   {
     path: `/?bairro=${BARRA}&comparar=${PITUBA}`,
