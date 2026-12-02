@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   Map as MapLibreMap,
   NavigationControl,
+  setWorkerUrl,
   type ExpressionSpecification,
 } from "maplibre-gl";
 import { fmtBrl, fmtInt, fmtNum } from "@/lib/format";
@@ -121,6 +122,11 @@ export function MapExplorer() {
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
+
+    // O MapLibre 6 procura o worker ao lado do próprio bundle, que não existe
+    // depois do empacotamento do Next. scripts/copy-maplibre-worker.mjs copia o
+    // arquivo para public/ antes do dev e do build.
+    setWorkerUrl("/maplibre-gl-worker.mjs");
 
     const map = new MapLibreMap({
       container: containerRef.current,
